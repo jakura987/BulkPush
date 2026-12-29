@@ -1,53 +1,63 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:id="@+id/main" android:background="#F3F7F9">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="76dp" android:gravity="center_vertical" android:background="#FFFFFF" android:paddingHorizontal="26dp">
-        <ImageView android:layout_width="38dp" android:layout_height="38dp" android:src="@drawable/ic_logo_single" android:importantForAccessibility="no"/>
-        <TextView  android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="BulkPush" android:textSize="23sp" android:textColor="#142F3B" android:textStyle="bold" android:layout_marginStart="12dp"/>
-        <View android:layout_width="1dp" android:layout_height="24dp" android:layout_marginHorizontal="21dp" android:background="#DFE7EA"/>
-        <TextView android:id="@+id/pageTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:text="方案推送" android:textSize="19sp" android:textColor="#142F3B" android:textStyle="bold" android:layout_weight="1"/>
-        <Button android:id="@+id/setName" style="@style/Soft" android:text="名称前缀" />
-        <TextView android:id="@+id/count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="16sp" android:textColor="#00786F" android:textStyle="bold" android:layout_marginStart="20dp"/>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="#F3F7F9">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="@dimen/phone_header"
+        android:gravity="center_vertical" android:paddingHorizontal="16dp" android:background="#FFFFFF">
+        <ImageView android:layout_width="30dp" android:layout_height="30dp"
+            android:src="@drawable/ic_logo_single" android:importantForAccessibility="no"/>
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:text="BulkPush" android:textSize="21sp" android:textStyle="bold"
+            android:textColor="#142F3B" android:layout_marginStart="9dp"/>
+        <TextView android:id="@+id/count" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="#00786F" android:textStyle="bold" android:textSize="15sp"/>
     </LinearLayout>
-    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E4EBEF"/>
-    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_vertical" android:id="@+id/home" android:padding="22dp">
-        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/panel" android:padding="20dp" android:layout_weight="38">
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" >
-                <TextView  android:layout_width="0dp" android:layout_height="wrap_content" android:text="方案库" android:textSize="22sp" android:textColor="#142F3B" android:textStyle="bold" android:layout_weight="1"/>
-                <TextView android:id="@+id/total" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="15sp" android:textColor="#627982" android:layout_marginEnd="14dp"/>
-                <Button android:id="@+id/addPreset" style="@style/Soft" android:text="＋ 新增预设"
-                    android:enabled="false" android:paddingHorizontal="14dp"/>
-            </LinearLayout>
-            <Space android:layout_width="1dp" android:layout_height="14dp"/>
-            <EditText android:id="@+id/query" android:layout_width="match_parent" android:layout_height="48dp" android:drawableStart="@drawable/ic_search" android:drawablePadding="10dp" android:paddingHorizontal="14dp" android:background="@drawable/field" android:hint="搜索方案名称或编号，双击查看详情" android:inputType="textNoSuggestions" android:imeOptions="actionDone" android:textSize="16sp" android:textColorHint="#71858D"/>
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:padding="4dp" android:background="@drawable/field" android:layout_marginVertical="14dp">
-                <com.google.android.material.button.MaterialButton android:id="@+id/bandFilter" style="@style/Tab" android:text="全部" />
-                <com.google.android.material.button.MaterialButton android:id="@+id/departmentFilter" style="@style/Tab" android:text="全部科室" android:maxLines="1" android:ellipsize="end" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="#FFFFFF" android:paddingHorizontal="12dp" android:paddingBottom="6dp">
+        <com.google.android.material.button.MaterialButton android:id="@+id/plansTab" style="@style/PhoneTab" android:text="方案库"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/devicesTab" style="@style/PhoneTab" android:text="设备管理"/>
+    </LinearLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:padding="@dimen/phone_gap">
+        <LinearLayout android:id="@+id/planPanel" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:orientation="vertical" android:paddingHorizontal="12dp" android:paddingVertical="6dp" android:background="@drawable/panel">
+            <LinearLayout style="@style/PhoneControls" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+                <LinearLayout style="@style/PhoneActions" android:layout_height="wrap_content" android:gravity="center_vertical">
+                    <TextView android:id="@+id/total" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                        android:textSize="15sp" android:textColor="#627982" android:layout_marginEnd="6dp" android:textStyle="bold"/>
+                    <com.google.android.material.button.MaterialButton android:id="@+id/addPreset" style="@style/Soft" android:text="＋ 新增预设"
+                        android:enabled="false" android:paddingHorizontal="14dp"/>
+                </LinearLayout>
+                <EditText android:id="@+id/query" style="@style/PhoneSearch" android:layout_height="48dp" android:drawableStart="@drawable/ic_search" android:drawablePadding="10dp" android:paddingHorizontal="14dp" android:background="@drawable/field" android:hint="名称或编号 · 双击方案看详情" android:inputType="textNoSuggestions" android:imeOptions="actionDone" android:textSize="16sp" android:textColorHint="#71858D"/>
+                <LinearLayout style="@style/PhoneSearch" android:layout_height="wrap_content" android:gravity="center_vertical" android:padding="4dp" android:background="@drawable/field" android:layout_marginVertical="5dp">
+                    <com.google.android.material.button.MaterialButton android:id="@+id/bandFilter" style="@style/Tab" android:text="全部" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/departmentFilter" style="@style/Tab" android:text="全部科室" android:maxLines="1" android:ellipsize="end" />
+                </LinearLayout>
             </LinearLayout>
             <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
                 <ListView android:id="@+id/plans" android:layout_width="match_parent" android:layout_height="match_parent" android:divider="@android:color/transparent" android:dividerHeight="4dp" android:listSelector="@android:color/transparent" android:scrollbars="vertical"/>
                 <TextView android:id="@+id/empty" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="正在加载方案…" android:textSize="17sp" android:textColor="#58707A" android:layout_gravity="center" android:layout_marginTop="16dp"/>
             </FrameLayout>
-            <Button android:id="@+id/push" style="@style/Primary" android:maxLines="1" android:ellipsize="end" android:text="推送并保存"
-                android:layout_width="match_parent" android:layout_height="56dp"
-                android:layout_marginTop="12dp" android:textSize="18sp"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/push" style="@style/Primary" android:maxLines="1" android:ellipsize="end" android:text="推送并保存"
+                android:layout_width="match_parent" android:layout_height="50dp"
+                android:layout_marginTop="6dp" android:textSize="16sp"/>
         </LinearLayout>
-        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:orientation="vertical" android:layout_marginStart="20dp" android:layout_weight="62">
             <LinearLayout android:id="@+id/devicePanel" android:layout_width="match_parent"
-                android:layout_height="match_parent" android:orientation="vertical"
-                android:background="@drawable/panel" android:padding="20dp">
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:gravity="center_vertical">
-                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-                        android:text="设备管理" android:textSize="22sp" android:textColor="#142F3B" android:textStyle="bold"/>
-                    <Button android:id="@+id/disconnect" style="@style/Soft" android:text="全部断开" />
-                    <Button android:id="@+id/refresh" style="@style/Primary" android:text="搜索设备" android:drawableStart="@drawable/ic_bluetooth" android:drawablePadding="6dp" android:layout_marginStart="12dp"/>
+                android:layout_height="match_parent" android:orientation="vertical" android:visibility="gone"
+                android:background="@drawable/panel" android:padding="12dp">
+                <com.google.android.material.button.MaterialButton android:id="@+id/setName" style="@style/Soft" android:text="名称前缀"
+                    android:layout_width="match_parent" android:maxLines="1" android:ellipsize="end"/>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                    <com.google.android.material.button.MaterialButton android:id="@+id/disconnect" style="@style/Soft" android:text="全部断开"
+                        android:layout_width="0dp" android:layout_weight="1"/>
+                    <com.google.android.material.button.MaterialButton android:id="@+id/refresh" style="@style/Primary" android:text="搜索设备"
+                        android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="8dp"/>
                 </LinearLayout>
                 <TextView android:id="@+id/summary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textSize="16sp" android:textColor="#54717D" android:layout_marginVertical="12dp"/>
                 <ProgressBar android:id="@+id/progress" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="5dp" android:indeterminate="true"/>
                 <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
                     <TextView android:id="@+id/emptyDevices" android:layout_width="match_parent"
                         android:layout_height="wrap_content" android:layout_gravity="center" android:gravity="center"
-                        android:textColor="#627982" android:textSize="17sp" android:lineSpacingExtra="6dp"/>
+                        android:textColor="#627982" android:textSize="15sp" android:lineSpacingExtra="6dp"/>
                     <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
                         <LinearLayout android:id="@+id/devices" android:layout_width="match_parent"
                             android:layout_height="wrap_content" android:orientation="vertical"/>
@@ -58,33 +68,32 @@
                 android:layout_height="match_parent" android:orientation="vertical"
                 android:background="@drawable/panel" android:visibility="gone">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:gravity="center_vertical" android:paddingHorizontal="22dp" android:paddingTop="20dp">
+                    android:gravity="center_vertical" android:paddingHorizontal="14dp" android:paddingTop="6dp">
                     <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
                         android:text="方案详情" android:textSize="22sp" android:textColor="#142F3B" android:textStyle="bold"/>
-                    <Button android:id="@+id/backToDevices" style="@style/Soft" android:text="返回设备列表"/>
+                    <com.google.android.material.button.MaterialButton android:id="@+id/backToDevices" style="@style/Soft" android:text="返回方案库"/>
                 </LinearLayout>
                 <ScrollView android:id="@+id/details" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="25dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="14dp">
                         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" >
                             <TextView android:id="@+id/band" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textSize="15sp" android:textColor="#056963" android:textStyle="bold" android:background="@drawable/accent_tag" android:paddingHorizontal="12dp" android:paddingVertical="5dp"/>
-                            <TextView android:id="@+id/code" android:layout_width="0dp" android:layout_height="wrap_content" android:text="" android:textSize="16sp" android:textColor="#677D89" android:textStyle="bold" android:layout_marginStart="12dp" android:layout_weight="1"/>
-                            <TextView android:id="@+id/duration" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textSize="17sp" android:textColor="#496572" />
+                            <TextView android:id="@+id/code" android:layout_width="0dp" android:layout_height="wrap_content" android:text="" android:textSize="16sp" android:textColor="#677D89" android:textStyle="bold" android:layout_marginStart="6dp" android:layout_weight="1"/>
+                            <TextView android:id="@+id/duration" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textSize="15sp" android:textColor="#496572" />
                         </LinearLayout>
-                        <TextView android:id="@+id/planTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textSize="27sp" android:textColor="#142F3B" android:textStyle="bold" android:layout_marginTop="12dp"/>
+                        <TextView android:id="@+id/planTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textSize="21sp" android:textColor="#142F3B" android:textStyle="bold" android:layout_marginTop="12dp"/>
                         <Space android:layout_width="1dp" android:layout_height="20dp"/>
                         <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E4EBEF"/>
-                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginVertical="12dp">
-                            <TextView  android:layout_width="0dp" android:layout_height="wrap_content" android:text="通道参数" android:textSize="19sp" android:textColor="#142F3B" android:textStyle="bold" android:layout_weight="1"/>
-                            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical" android:id="@+id/channels">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginVertical="10dp">
+                            <TextView  android:layout_width="match_parent" android:layout_height="wrap_content" android:text="通道参数" android:textSize="17sp" android:textColor="#142F3B" android:textStyle="bold"/>
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:id="@+id/channels">
                             </LinearLayout>
                         </LinearLayout>
-                        <GridLayout android:id="@+id/metrics" android:layout_width="match_parent" android:layout_height="wrap_content" android:columnCount="3" android:background="@drawable/field" android:padding="6dp"/>
-                        <TextView  android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="部位描述" android:textSize="17sp" android:textColor="#142F3B" android:textStyle="bold" android:layout_marginTop="16dp"/>
-                        <TextView android:id="@+id/part" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textSize="17sp" android:textColor="#405D68" android:layout_marginTop="6dp"/>
+                        <GridLayout android:id="@+id/metrics" android:layout_width="match_parent" android:layout_height="wrap_content" android:columnCount="2" android:background="@drawable/field" android:padding="6dp"/>
+                        <TextView  android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="部位描述" android:textSize="15sp" android:textColor="#142F3B" android:textStyle="bold" android:layout_marginTop="16dp"/>
+                        <TextView android:id="@+id/part" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textSize="15sp" android:textColor="#405D68" android:layout_marginTop="6dp"/>
                         <TextView android:id="@+id/fallback" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textSize="15sp" android:textColor="#99520E" android:layout_marginTop="9dp"/>
                     </LinearLayout>
                 </ScrollView>
             </LinearLayout>
-        </LinearLayout>
-    </LinearLayout>
+    </FrameLayout>
 </LinearLayout>

@@ -31,6 +31,7 @@ class MainViewModel @Inject constructor(private val bluetooth: BluetoothManager,
     private var scan: Disposable? = null
     private var message = ""
     var showingDetails = false
+    var devicesTab = false
 
     val plans = MutableLiveData<List<Plan>>()
     var chosenPlan: String? = null

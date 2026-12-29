@@ -1,0 +1,8 @@
+<resources>
+    <dimen name="dialog_side">22dp</dimen>
+    <dimen name="device_gap">12dp</dimen>
+    <dimen name="dialog_list">320dp</dimen>
+    <dimen name="preset_gap">10dp</dimen>
+    <style name="PhoneControls"><item name="android:orientation">vertical</item></style>
+    <style name="PhoneSearch"><item name="android:layout_width">match_parent</item></style>
+</resources>

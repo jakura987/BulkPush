@@ -61,7 +61,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
     private val backToDevices = object : OnBackPressedCallback(false) {
-        override fun handleOnBackPressed() = panel.showDevices()
+        override fun handleOnBackPressed() = panel.goBack()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -83,7 +83,7 @@ class MainActivity : AppCompatActivity() {
         ui.refresh.setOnClickListener {
             if (model.screen.value?.scanning == true) model.stopScan() else startSearch()
         }
-        ui.backToDevices.setOnClickListener { panel.showDevices() }
+        ui.backToDevices.setOnClickListener { panel.goBack() }
         ui.disconnect.setOnClickListener {
             val screen = model.screen.value ?: return@setOnClickListener
             val count = screen.rows.count { it.state == State.READY }
@@ -156,6 +156,7 @@ class MainActivity : AppCompatActivity() {
         val count = connected.size
         renderPush()
         ui.count.text = "$count 台在线"
+        ui.devicesTab?.text = if (count > 0) "设备管理 · $count" else "设备管理"
         ui.refresh.text = if (screen.scanning) "停止搜索" else "搜索设备"
         ui.progress.visibility = if (screen.scanning) View.VISIBLE else View.INVISIBLE
         ui.summary.text = screen.message.ifBlank { "搜索后自动连接名称以 $prefix 开头的子机" }
@@ -187,7 +188,7 @@ class MainActivity : AppCompatActivity() {
     @SuppressLint("SetTextI18n")
     private fun renderPush() {
         if (!::panel.isInitialized) return
-        backToDevices.isEnabled = model.showingDetails
+        backToDevices.isEnabled = model.showingDetails || (ui.planPanel != null && model.devicesTab)
         val department = model.department
         val count = department?.let { model.departmentPlans(it).size } ?: 0
         ui.setName.isEnabled = !model.busy
@@ -206,7 +207,7 @@ class MainActivity : AppCompatActivity() {
         val devices = readyDevices()
         if (devices.isEmpty()) {
             panel.showDevices()
-            return message("请先在右侧搜索并连接子机")
+            return message("请先搜索并连接子机")
         }
         val checked = BooleanArray(devices.size)
         val plans = selection.plans
@@ -227,7 +228,7 @@ class MainActivity : AppCompatActivity() {
         }
         val dialog = AlertDialog.Builder(this)
             .setCustomTitle(header.root)
-            .setMultiChoiceItems(devices.map { "${it.name}    ${it.address}" }.toTypedArray(), checked, null)
+            .setMultiChoiceItems(devices.map { if (ui.planPanel == null) "${it.name}    ${it.address}" else "${it.name}\n${it.address}" }.toTypedArray(), checked, null)
             .setNegativeButton("取消", null)
             .setNeutralButton("全选", null)
             .setPositiveButton("推送") { _, _ ->

@@ -1,0 +1,19 @@
+<resources>
+    <style name="PhoneTab" parent="Primary">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_height">48dp</item>
+    </style>
+    <dimen name="phone_header">54dp</dimen>
+    <dimen name="phone_gap">8dp</dimen>
+    <dimen name="dialog_side">12dp</dimen>
+    <dimen name="device_gap">5dp</dimen>
+    <dimen name="dialog_list">260dp</dimen>
+    <style name="PhoneControls"><item name="android:orientation">vertical</item></style>
+    <style name="PhoneSearch"><item name="android:layout_width">match_parent</item></style>
+    <style name="PhoneActions">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_marginBottom">6dp</item>
+    </style>
+    <dimen name="preset_gap">10dp</dimen>
+</resources>

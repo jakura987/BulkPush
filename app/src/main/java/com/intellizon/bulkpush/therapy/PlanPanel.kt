@@ -33,6 +33,7 @@ class PlanPanel(
     private val onChange: () -> Unit
 ) {
     private val context = ui.root.context
+    private val compact = ui.planPanel != null
     private val accent = Color.parseColor("#00786F")
     private val muted = Color.parseColor("#5B707B")
 
@@ -59,6 +60,9 @@ class PlanPanel(
     }
 
     init {
+        ui.plansTab?.setOnClickListener { goBack() }
+        ui.devicesTab?.setOnClickListener { showDevices() }
+        renderPanels()
         ui.plans.adapter = adapter
         ui.plans.emptyView = ui.empty
         ui.plans.setOnItemClickListener { _, _, pos, _ ->
@@ -164,12 +168,28 @@ class PlanPanel(
         ui.plans.setSelection(0)
     }
 
-    fun showDevices() {
+    fun goBack() = switchPanel(false)
+
+    fun showDevices() = switchPanel(compact)
+
+    private fun switchPanel(devices: Boolean) {
         lastTapCode = null
         model.showingDetails = false
-        ui.detailPanel.isVisible = false
-        ui.devicePanel.isVisible = true
+        model.devicesTab = devices
+        ui.query.clearFocus()
+        androidx.core.view.ViewCompat.getWindowInsetsController(ui.root)
+            ?.hide(androidx.core.view.WindowInsetsCompat.Type.ime())
+        renderPanels()
         onChange()
+    }
+
+    private fun renderPanels() {
+        val devices = compact && model.devicesTab
+        ui.planPanel?.isVisible = !devices && !model.showingDetails
+        ui.detailPanel.isVisible = !devices && model.showingDetails
+        ui.devicePanel.isVisible = devices || (!compact && !model.showingDetails)
+        ui.plansTab?.let { styleFilter(it, "方案库", !devices) }
+        ui.devicesTab?.let { styleFilter(it, it.text.toString(), devices) }
     }
 
     private fun choose(plan: Plan?) {
@@ -177,8 +197,7 @@ class PlanPanel(
         if (model.chosenPlan != plan?.code) model.channel = 0
         model.chosenPlan = plan?.code
         adapter.notifyDataSetChanged()
-        ui.detailPanel.isVisible = model.showingDetails
-        ui.devicePanel.isVisible = !model.showingDetails
+        renderPanels()
         if (plan != null && model.showingDetails) {
             badge(ui.band, plan)
             ui.code.text = plan.code
@@ -204,18 +223,21 @@ class PlanPanel(
                 setBackgroundResource(if (i == index) R.drawable.selected else 0)
                 setOnClickListener { showChannel(plan, i) }
             }
-            ui.channels.addView(tab, dp(80), dp(44))
+            if (compact) {
+                tab.textSize = 14f
+                ui.channels.addView(tab, LinearLayout.LayoutParams(0, dp(48), 1f))
+            } else ui.channels.addView(tab, dp(80), dp(44))
         }
         val c = plan.channels[index]
         ui.metrics.removeAllViews()
         fun metric(title: String, value: String) {
             val cell = LinearLayout(context).apply {
                 orientation = LinearLayout.VERTICAL
-                setPadding(dp(16), dp(13), dp(4), dp(13))
+                setPadding(dp(if (compact) 8 else 16), dp(13), dp(4), dp(13))
                 addView(TextView(context).apply { text = title; textSize = 15f; setTextColor(muted) })
                 addView(TextView(context).apply {
                     text = value
-                    textSize = 19f
+                    textSize = if (compact) 16f else 19f
                     setPadding(0, dp(4), 0, 0)
                     setTextColor(Color.parseColor("#142F3B"))
                     setTypeface(null, Typeface.BOLD)

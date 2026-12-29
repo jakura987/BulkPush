@@ -1,0 +1,13 @@
+<resources>
+    <dimen name="phone_header">0dp</dimen>
+    <dimen name="phone_gap">2dp</dimen>
+    <dimen name="dialog_list">120dp</dimen>
+    <style name="PhoneControls"><item name="android:orientation">horizontal</item></style>
+    <style name="PhoneSearch">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">8dp</item>
+    </style>
+    <style name="PhoneActions"><item name="android:layout_width">200dp</item></style>
+    <dimen name="preset_gap">0dp</dimen>
+</resources>
