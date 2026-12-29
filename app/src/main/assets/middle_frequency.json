@@ -1,0 +1,376 @@
+[
+  {
+    "index": 1,
+    "departments": ["康复科"],
+    "mode": 3,
+    "name": "中频-周围神经伤痛(急性期)",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency_type": 1,
+        "frequency_min": 100,
+        "frequency_max": 4000,
+        "total_time": 20,
+        "sustain_time": 7,
+        "rest_time": null,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 2,
+    "departments": ["康复科"],
+    "mode": 3,
+    "name": "中频-肩周炎",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency_type": 1,
+        "frequency_min": 30,
+        "frequency_max": 2000,
+        "total_time": 20,
+        "sustain_time": 7,
+        "rest_time": null,
+        "body_part": "电极置于三角肌中后部"
+      }
+    ]
+  },
+  {
+    "index": 3,
+    "departments": ["康复科"],
+    "mode": 3,
+    "name": "中频-下肢血液循环",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency_type": 1,
+        "frequency_min": 5,
+        "frequency_max": 4000,
+        "total_time": 20,
+        "sustain_time": 7,
+        "rest_time": null,
+        "body_part": "电极置于股四头肌与股直肌"
+      }
+    ]
+  },
+  {
+    "index": 4,
+    "departments": ["骨科"],
+    "mode": 3,
+    "name": "中频-软化瘢痕",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency_type": 1,
+        "frequency_min": 50,
+        "frequency_max": 5000,
+        "total_time": 20,
+        "sustain_time": 7,
+        "rest_time": null,
+        "body_part": "电极覆盖于瘢痕区域（中心及边缘），或沿瘢痕长轴平行放置"
+      }
+    ]
+  },
+  {
+    "index": 5,
+    "departments": ["康复科"],
+    "mode": 3,
+    "name": "中频-尿潴留",
+    "channels": [
+      {
+        "waveform": 1,
+        "frequency_type": 1,
+        "frequency_min": 40,
+        "frequency_max": 4000,
+        "total_time": 20,
+        "sustain_time": 7,
+        "rest_time": null,
+        "body_part": "电极置于耻骨联合上方（膀胱投影区），覆盖下腹部区域"
+      }
+    ]
+  },
+  {
+    "index": 6,
+    "departments": ["康复科"],
+    "mode": 3,
+    "name": "中频-镇痛",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency_type": 1,
+        "frequency_min": 100,
+        "frequency_max": 4000,
+        "total_time": 20,
+        "sustain_time": 7,
+        "rest_time": null,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 7,
+    "departments": ["神经科"],
+    "mode": 3,
+    "name": "中频-尺神经损伤",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency_type": 1,
+        "frequency_min": 35,
+        "frequency_max": 5000,
+        "total_time": 20,
+        "sustain_time": 7,
+        "rest_time": 3,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 8,
+    "departments": ["神经科"],
+    "mode": 3,
+    "name": "中频-桡神经损伤",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency_type": 1,
+        "frequency_min": 35,
+        "frequency_max": 5000,
+        "total_time": 20,
+        "sustain_time": 7,
+        "rest_time": 3,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 9,
+    "departments": ["神经科"],
+    "mode": 3,
+    "name": "中频-正中神经损伤",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency_type": 1,
+        "frequency_min": 35,
+        "frequency_max": 5000,
+        "total_time": 20,
+        "sustain_time": 7,
+        "rest_time": 3,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 10,
+    "departments": ["神经科"],
+    "mode": 3,
+    "name": "中频-腓总神经损伤",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency_type": 1,
+        "frequency_min": 35,
+        "frequency_max": 5000,
+        "total_time": 20,
+        "sustain_time": 7,
+        "rest_time": 3,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 11,
+    "departments": ["骨科"],
+    "mode": 3,
+    "name": "中频-腕管综合征",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency_type": 1,
+        "frequency_min": 100,
+        "frequency_max": 4000,
+        "total_time": 20,
+        "sustain_time": 7,
+        "rest_time": 0,
+        "body_part": "2对电极在腕部病灶处交叉"
+      },
+      {
+        "waveform": 0,
+        "frequency_type": 1,
+        "frequency_min": 100,
+        "frequency_max": 4000,
+        "total_time": 20,
+        "sustain_time": 7,
+        "rest_time": 0,
+        "body_part": "2对电极在腕部病灶处交叉"
+      }
+    ]
+  },
+  {
+    "index": 12,
+    "departments": ["骨科"],
+    "mode": 3,
+    "name": "中频-椎间盘突出",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency_type": 1,
+        "frequency_min": 60,
+        "frequency_max": 4000,
+        "total_time": 20,
+        "sustain_time": 7,
+        "rest_time": 0,
+        "body_part": "2对电极交叉贴于腰骶痛区"
+      },
+      {
+        "waveform": 0,
+        "frequency_type": 1,
+        "frequency_min": 60,
+        "frequency_max": 4000,
+        "total_time": 20,
+        "sustain_time": 7,
+        "rest_time": 0,
+        "body_part": "2对电极交叉贴于腰骶痛区"
+      }
+    ]
+  },
+  {
+    "index": 13,
+    "departments": ["骨科"],
+    "mode": 3,
+    "name": "中频-骨折后肿胀",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency_type": 1,
+        "frequency_min": 50,
+        "frequency_max": 4000,
+        "total_time": 20,
+        "sustain_time": 7,
+        "rest_time": 0,
+        "body_part": "2对电极交叉置于肿胀区"
+      },
+      {
+        "waveform": 0,
+        "frequency_type": 1,
+        "frequency_min": 50,
+        "frequency_max": 4000,
+        "total_time": 20,
+        "sustain_time": 7,
+        "rest_time": 0,
+        "body_part": "2对电极交叉置于肿胀区"
+      }
+    ]
+  },
+  {
+    "index": 14,
+    "departments": ["康复科"],
+    "mode": 3,
+    "name": "中频-周围神经伤痛（恢复期）",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency_type": 1,
+        "frequency_min": 2,
+        "frequency_max": 4000,
+        "total_time": 20,
+        "sustain_time": 7,
+        "rest_time": null,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 15,
+    "departments": ["骨科"],
+    "mode": 3,
+    "name": "中频-周围神经伤痛",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency_type": 1,
+        "frequency_min": 2,
+        "frequency_max": 4000,
+        "total_time": 20,
+        "sustain_time": 7,
+        "rest_time": null,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 16,
+    "departments": ["骨科"],
+    "mode": 3,
+    "name": "中频-韧带损伤",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency_type": 1,
+        "frequency_min": 100,
+        "frequency_max": 4000,
+        "total_time": 20,
+        "sustain_time": 7,
+        "rest_time": null,
+        "body_part": "分别于韧带压痛点上下放置"
+      }
+    ]
+  },
+  {
+    "index": 17,
+    "departments": ["康复科"],
+    "mode": 3,
+    "name": "中频-干扰电(镇痛50HZ)",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency_type": 1,
+        "frequency_min": 50,
+        "frequency_max": 5000,
+        "total_time": 20,
+        "sustain_time": 7,
+        "rest_time": null,
+        "body_part": "根据具体治疗情况及身体部位进行选择，2组电极交叉放置"
+      },
+      {
+        "waveform": 0,
+        "frequency_type": 1,
+        "frequency_min": 100,
+        "frequency_max": 5000,
+        "total_time": 20,
+        "sustain_time": 7,
+        "rest_time": null,
+        "body_part": "根据具体治疗情况及身体部位进行选择，2组电极交叉放置"
+      }
+    ]
+  },
+  {
+    "index": 18,
+    "departments": ["康复科"],
+    "mode": 3,
+    "name": "中频-干扰电(镇痛100HZ)",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency_type": 1,
+        "frequency_min": 50,
+        "frequency_max": 5000,
+        "total_time": 20,
+        "sustain_time": 7,
+        "rest_time": null,
+        "body_part": "根据具体治疗情况及身体部位进行选择，2组电极交叉放置"
+      },
+      {
+        "waveform": 0,
+        "frequency_type": 1,
+        "frequency_min": 150,
+        "frequency_max": 5000,
+        "total_time": 20,
+        "sustain_time": 7,
+        "rest_time": null,
+        "body_part": "根据具体治疗情况及身体部位进行选择，2组电极交叉放置"
+      }
+    ]
+  }
+]

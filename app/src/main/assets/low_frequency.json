@@ -1,0 +1,2436 @@
+[
+  {
+    "index": 1,
+    "departments": ["康复科"],
+    "mode": 4,
+    "name": "低频-促进血液循环",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 5,
+        "width": 300,
+        "stimulation_time": 3,
+        "rest_time": 2,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 2,
+    "departments": ["康复科"],
+    "mode": 4,
+    "name": "低频-防止肌肉萎缩",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 10,
+        "width": 250,
+        "stimulation_time": 6,
+        "rest_time": 6,
+        "rise_time": 2,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 3,
+    "departments": ["康复科"],
+    "mode": 4,
+    "name": "低频-消除水肿",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 30,
+        "width": 300,
+        "stimulation_time": 8,
+        "rest_time": 10,
+        "rise_time": 2,
+        "fall_time": 2,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 4,
+    "departments": ["康复科"],
+    "mode": 4,
+    "name": "低频-肌力增强",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 300,
+        "stimulation_time": 8,
+        "rest_time": 15,
+        "rise_time": 2,
+        "fall_time": 2,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 5,
+    "departments": ["康复科"],
+    "mode": 4,
+    "name": "低频-缓解痉挛",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 2,
+        "width": 400,
+        "stimulation_time": 6,
+        "rest_time": 8,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 6,
+    "departments": ["康复科"],
+    "mode": 4,
+    "name": "低频-促进肌肉收缩",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 80,
+        "width": 300,
+        "stimulation_time": 5,
+        "rest_time": 5,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 7,
+    "departments": ["康复科"],
+    "mode": 4,
+    "name": "低频-吞咽(辅助)",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 40,
+        "width": 300,
+        "stimulation_time": 6,
+        "rest_time": 15,
+        "rise_time": 2,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "电极垂直置于甲状软骨"
+      }
+    ]
+  },
+  {
+    "index": 8,
+    "departments": ["康复科"],
+    "mode": 4,
+    "name": "低频-吞咽(失弛缓)",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 35,
+        "width": 300,
+        "stimulation_time": 6,
+        "rest_time": 15,
+        "rise_time": 2,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "电极水平置于甲状软骨两侧(避开颈动脉窦区域)"
+      }
+    ]
+  },
+  {
+    "index": 9,
+    "departments": ["康复科"],
+    "mode": 4,
+    "name": "低频-镇痛",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 4,
+        "width": 500,
+        "stimulation_time": 5,
+        "rest_time": 0,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 10,
+    "departments": ["康复科"],
+    "mode": 4,
+    "name": "低频-急性疼痛",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 100,
+        "width": 30,
+        "stimulation_time": 5,
+        "rest_time": 0,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 11,
+    "departments": ["康复科"],
+    "mode": 4,
+    "name": "低频-慢性钝性疼痛",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 10,
+        "width": 500,
+        "stimulation_time": 5,
+        "rest_time": 0,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 12,
+    "departments": ["康复科"],
+    "mode": 4,
+    "name": "低频-深度麻痹疼痛",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 150,
+        "width": 150,
+        "stimulation_time": 5,
+        "rest_time": 0,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 13,
+    "departments": ["康复科"],
+    "mode": 4,
+    "name": "低频-偏瘫",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 35,
+        "width": 200,
+        "stimulation_time": 5,
+        "rest_time": 10,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "电极置于肱三头肌、桡侧腕伸肌、股四头肌、腓骨长短肌"
+      },
+      {
+        "waveform": 0,
+        "frequency": 35,
+        "width": 200,
+        "stimulation_time": 5,
+        "rest_time": 10,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "电极置于肱三头肌、桡侧腕伸肌、股四头肌、腓骨长短肌"
+      },
+      {
+        "waveform": 0,
+        "frequency": 35,
+        "width": 200,
+        "stimulation_time": 5,
+        "rest_time": 10,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "电极置于肱三头肌、桡侧腕伸肌、股四头肌、腓骨长短肌"
+      },
+      {
+        "waveform": 0,
+        "frequency": 35,
+        "width": 200,
+        "stimulation_time": 5,
+        "rest_time": 10,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "电极置于肱三头肌、桡侧腕伸肌、股四头肌、腓骨长短肌"
+      }
+    ]
+  },
+  {
+    "index": 14,
+    "departments": ["康复科"],
+    "mode": 4,
+    "name": "低频-脑卒中后肩痛",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 100,
+        "width": 200,
+        "stimulation_time": 5,
+        "rest_time": 0,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "电极置于患肩痛点"
+      }
+    ]
+  },
+  {
+    "index": 15,
+    "departments": ["康复科"],
+    "mode": 4,
+    "name": "低频-兴奋神经肌肉",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 40,
+        "width": 300,
+        "stimulation_time": 3,
+        "rest_time": 10,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 16,
+    "departments": ["康复科"],
+    "mode": 4,
+    "name": "低频-脑卒中后下肢运动",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 50,
+        "width": 400,
+        "stimulation_time": 6,
+        "rest_time": 15,
+        "rise_time": 2,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "胫骨前肌、股四头肌"
+      }
+    ]
+  },
+  {
+    "index": 17,
+    "departments": ["康复科"],
+    "mode": 4,
+    "name": "低频-脊髓损伤(早期)",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 4,
+        "width": 200,
+        "stimulation_time": 5,
+        "rest_time": 10,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "电极置于双侧股四头肌、双侧腓骨长短肌"
+      },
+      {
+        "waveform": 0,
+        "frequency": 4,
+        "width": 200,
+        "stimulation_time": 5,
+        "rest_time": 10,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "电极置于双侧股四头肌、双侧腓骨长短肌"
+      },
+      {
+        "waveform": 0,
+        "frequency": 4,
+        "width": 200,
+        "stimulation_time": 5,
+        "rest_time": 10,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "电极置于双侧股四头肌、双侧腓骨长短肌"
+      },
+      {
+        "waveform": 0,
+        "frequency": 4,
+        "width": 200,
+        "stimulation_time": 5,
+        "rest_time": 10,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "电极置于双侧股四头肌、双侧腓骨长短肌"
+      }
+    ]
+  },
+  {
+    "index": 18,
+    "departments": ["康复科"],
+    "mode": 4,
+    "name": "低频-脊髓损伤(中期)",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 30,
+        "width": 200,
+        "stimulation_time": 5,
+        "rest_time": 10,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "电极置于双侧股四头肌、双侧腓骨长短肌"
+      },
+      {
+        "waveform": 0,
+        "frequency": 30,
+        "width": 200,
+        "stimulation_time": 5,
+        "rest_time": 10,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "电极置于双侧股四头肌、双侧腓骨长短肌"
+      },
+      {
+        "waveform": 0,
+        "frequency": 30,
+        "width": 200,
+        "stimulation_time": 5,
+        "rest_time": 10,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "电极置于双侧股四头肌、双侧腓骨长短肌"
+      },
+      {
+        "waveform": 0,
+        "frequency": 30,
+        "width": 200,
+        "stimulation_time": 5,
+        "rest_time": 10,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "电极置于双侧股四头肌、双侧腓骨长短肌"
+      }
+    ]
+  },
+  {
+    "index": 19,
+    "departments": ["康复科"],
+    "mode": 4,
+    "name": "低频-痉挛",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 35,
+        "width": 300,
+        "stimulation_time": 3,
+        "rest_time": 3,
+        "rise_time": 1,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "电极置于痉挛肌运动点"
+      }
+    ]
+  },
+  {
+    "index": 20,
+    "departments": ["康复科"],
+    "mode": 4,
+    "name": "低频-垂腕NMES",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 40,
+        "width": 200,
+        "stimulation_time": 5,
+        "rest_time": 8,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "电极置于桡侧腕伸肌肌腹"
+      }
+    ]
+  },
+  {
+    "index": 21,
+    "departments": ["康复科"],
+    "mode": 4,
+    "name": "低频-垂足NMES",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 40,
+        "width": 400,
+        "stimulation_time": 6,
+        "rest_time": 15,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "电极置于胫前肌和腓骨长短肌的肌腹(前外侧小腿中上段区域)"
+      }
+    ]
+  },
+  {
+    "index": 22,
+    "departments": ["康复科"],
+    "mode": 4,
+    "name": "低频-痉挛（双通道）",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 35,
+        "width": 300,
+        "stimulation_time": 3,
+        "rest_time": 3,
+        "rise_time": 1,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "电极置于痉挛肌运动点"
+      },
+      {
+        "waveform": 0,
+        "frequency": 35,
+        "width": 300,
+        "stimulation_time": 3,
+        "rest_time": 3,
+        "rise_time": 1,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "电极置于痉挛肌运动点"
+      }
+    ]
+  },
+  {
+    "index": 23,
+    "departments": ["神经科"],
+    "mode": 4,
+    "name": "低频-肩关节半脱位",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 40,
+        "width": 250,
+        "stimulation_time": 5,
+        "rest_time": 8,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "电极置于三角肌前部、冈上肌、三角肌后部"
+      },
+      {
+        "waveform": 0,
+        "frequency": 40,
+        "width": 250,
+        "stimulation_time": 5,
+        "rest_time": 8,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "电极置于三角肌前部、冈上肌、三角肌后部"
+      },
+      {
+        "waveform": 0,
+        "frequency": 40,
+        "width": 250,
+        "stimulation_time": 5,
+        "rest_time": 8,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "电极置于三角肌前部、冈上肌、三角肌后部"
+      }
+    ]
+  },
+  {
+    "index": 24,
+    "departments": ["神经科"],
+    "mode": 4,
+    "name": "低频-促醒（正中神经刺激）",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 40,
+        "width": 300,
+        "stimulation_time": 40,
+        "rest_time": 20,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "电极置于右侧前臂腕横纹上方2 cm处(正中神经表浅走行区)"
+      }
+    ]
+  },
+  {
+    "index": 25,
+    "departments": ["神经科"],
+    "mode": 4,
+    "name": "低频-上肢功能刺激",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 30,
+        "width": 200,
+        "stimulation_time": 6,
+        "rest_time": 10,
+        "rise_time": 2,
+        "fall_time": 1,
+        "total_time": 30,
+        "body_part": "冈上肌、三角肌、肱三头肌、指伸肌"
+      },
+      {
+        "waveform": 0,
+        "frequency": 30,
+        "width": 200,
+        "stimulation_time": 6,
+        "rest_time": 10,
+        "rise_time": 2,
+        "fall_time": 1,
+        "total_time": 30,
+        "body_part": "冈上肌、三角肌、肱三头肌、指伸肌"
+      },
+      {
+        "waveform": 0,
+        "frequency": 30,
+        "width": 200,
+        "stimulation_time": 6,
+        "rest_time": 10,
+        "rise_time": 2,
+        "fall_time": 1,
+        "total_time": 30,
+        "body_part": "冈上肌、三角肌、肱三头肌、指伸肌"
+      },
+      {
+        "waveform": 0,
+        "frequency": 30,
+        "width": 200,
+        "stimulation_time": 6,
+        "rest_time": 10,
+        "rise_time": 2,
+        "fall_time": 1,
+        "total_time": 30,
+        "body_part": "冈上肌、三角肌、肱三头肌、指伸肌"
+      }
+    ]
+  },
+  {
+    "index": 26,
+    "departments": ["神经科"],
+    "mode": 4,
+    "name": "低频-体外膈肌起搏",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 40,
+        "width": 300,
+        "stimulation_time": 2,
+        "rest_time": 4,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "小电极分别置于左右两侧胸锁乳突肌外缘1/3的位置，大电极分别置于左右两侧锁骨中线第二肋骨间的凹陷处"
+      },
+      {
+        "waveform": 0,
+        "frequency": 40,
+        "width": 300,
+        "stimulation_time": 2,
+        "rest_time": 4,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "小电极分别置于左右两侧胸锁乳突肌外缘1/3的位置，大电极分别置于左右两侧锁骨中线第二肋骨间的凹陷处"
+      }
+    ]
+  },
+  {
+    "index": 27,
+    "departments": ["骨科"],
+    "mode": 4,
+    "name": "低频-骨折愈合",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 2,
+        "width": 300,
+        "stimulation_time": 5,
+        "rest_time": 10,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "骨折端两侧"
+      }
+    ]
+  },
+  {
+    "index": 28,
+    "departments": ["骨科"],
+    "mode": 4,
+    "name": "低频-预防术后血栓",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 20,
+        "width": 250,
+        "stimulation_time": 5,
+        "rest_time": 8,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "膝内侧沿腓总神经放置"
+      }
+    ]
+  },
+  {
+    "index": 29,
+    "departments": ["骨科"],
+    "mode": 4,
+    "name": "低频-术后肿胀控制",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 50,
+        "width": 200,
+        "stimulation_time": 5,
+        "rest_time": 10,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "交错置于切口的两端皮肤上"
+      },
+      {
+        "waveform": 0,
+        "frequency": 50,
+        "width": 200,
+        "stimulation_time": 5,
+        "rest_time": 10,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "交错置于切口的两端皮肤上"
+      }
+    ]
+  },
+  {
+    "index": 30,
+    "departments": ["骨科"],
+    "mode": 4,
+    "name": "低频-肌力恢复",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 40,
+        "width": 300,
+        "stimulation_time": 3,
+        "rest_time": 10,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 31,
+    "departments": ["骨科"],
+    "mode": 4,
+    "name": "低频-肩袖损伤疼痛",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 100,
+        "width": 150,
+        "stimulation_time": 5,
+        "rest_time": 5,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "肩关节前侧和后侧"
+      }
+    ]
+  },
+  {
+    "index": 32,
+    "departments": ["骨科"],
+    "mode": 4,
+    "name": "低频-急性软组织损伤",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 75,
+        "width": 100,
+        "stimulation_time": 5,
+        "rest_time": 10,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "沿着肌肉走形方向将治疗仪的电极片贴在患者受伤部位10～15cm左右"
+      }
+    ]
+  },
+  {
+    "index": 33,
+    "departments": ["骨科"],
+    "mode": 4,
+    "name": "低频-术中镇痛",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 100,
+        "width": 200,
+        "stimulation_time": 6,
+        "rest_time": 6,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "合谷，内关"
+      }
+    ]
+  },
+  {
+    "index": 34,
+    "departments": ["骨科"],
+    "mode": 4,
+    "name": "低频-膝骨性关节炎",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 100,
+        "width": 200,
+        "stimulation_time": 10,
+        "rest_time": 5,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "电极置于膝关节疼痛区域"
+      }
+    ]
+  },
+  {
+    "index": 35,
+    "departments": ["妇科"],
+    "mode": 4,
+    "name": "低频-阴道松弛",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 50,
+        "width": 300,
+        "stimulation_time": 8,
+        "rest_time": 10,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "阴道内置电极"
+      }
+    ]
+  },
+  {
+    "index": 36,
+    "departments": ["妇科"],
+    "mode": 4,
+    "name": "低频-轻度肌肉松弛",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 50,
+        "width": 300,
+        "stimulation_time": 8,
+        "rest_time": 10,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "阴道内置电极"
+      }
+    ]
+  },
+  {
+    "index": 37,
+    "departments": ["妇科"],
+    "mode": 4,
+    "name": "低频-中度肌肉松弛",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 50,
+        "width": 300,
+        "stimulation_time": 6,
+        "rest_time": 12,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "阴道内置电极"
+      }
+    ]
+  },
+  {
+    "index": 38,
+    "departments": ["妇科"],
+    "mode": 4,
+    "name": "低频-盆底肌高张",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 10,
+        "width": 300,
+        "stimulation_time": 6,
+        "rest_time": 8,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "阴道内置电极"
+      }
+    ]
+  },
+  {
+    "index": 39,
+    "departments": ["妇科"],
+    "mode": 4,
+    "name": "低频-轻度器官脱垂",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 30,
+        "width": 300,
+        "stimulation_time": 8,
+        "rest_time": 10,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "阴道内置电极"
+      }
+    ]
+  },
+  {
+    "index": 40,
+    "departments": ["妇科"],
+    "mode": 4,
+    "name": "低频-中度器官脱垂",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 30,
+        "width": 300,
+        "stimulation_time": 6,
+        "rest_time": 12,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "阴道内置电极"
+      }
+    ]
+  },
+  {
+    "index": 41,
+    "departments": ["妇科"],
+    "mode": 4,
+    "name": "低频-压力性尿失禁",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 50,
+        "width": 300,
+        "stimulation_time": 8,
+        "rest_time": 10,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "阴道内置电极"
+      }
+    ]
+  },
+  {
+    "index": 42,
+    "departments": ["妇科"],
+    "mode": 4,
+    "name": "低频-急迫性尿失禁",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 10,
+        "width": 300,
+        "stimulation_time": 6,
+        "rest_time": 8,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "阴道内置电极"
+      }
+    ]
+  },
+  {
+    "index": 43,
+    "departments": ["妇科"],
+    "mode": 4,
+    "name": "低频-混合型尿失禁",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 10,
+        "width": 300,
+        "stimulation_time": 6,
+        "rest_time": 8,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "阴道内置电极"
+      }
+    ]
+  },
+  {
+    "index": 44,
+    "departments": ["妇科"],
+    "mode": 4,
+    "name": "低频-膀胱过度活跃",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 10,
+        "width": 300,
+        "stimulation_time": 6,
+        "rest_time": 8,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "阴道内置电极"
+      }
+    ]
+  },
+  {
+    "index": 45,
+    "departments": ["妇科"],
+    "mode": 4,
+    "name": "低频-慢性尿潴留",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 25,
+        "width": 300,
+        "stimulation_time": 10,
+        "rest_time": 2,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "阴道内置电极"
+      }
+    ]
+  },
+  {
+    "index": 46,
+    "departments": ["妇科"],
+    "mode": 4,
+    "name": "低频-阴道口松弛",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 30,
+        "width": 350,
+        "stimulation_time": 8,
+        "rest_time": 8,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "会阴部位"
+      }
+    ]
+  },
+  {
+    "index": 47,
+    "departments": ["妇科"],
+    "mode": 4,
+    "name": "低频-阴道口闭合不全",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 50,
+        "width": 300,
+        "stimulation_time": 8,
+        "rest_time": 8,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "阴道口两侧"
+      }
+    ]
+  },
+  {
+    "index": 48,
+    "departments": ["妇科"],
+    "mode": 4,
+    "name": "低频-女性功能障碍",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 30,
+        "width": 300,
+        "stimulation_time": 8,
+        "rest_time": 8,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "阴道内置电极"
+      }
+    ]
+  },
+  {
+    "index": 49,
+    "departments": ["妇科"],
+    "mode": 4,
+    "name": "低频-盆底痛",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 10,
+        "width": 200,
+        "stimulation_time": 8,
+        "rest_time": 8,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "阴道内置电极"
+      }
+    ]
+  },
+  {
+    "index": 50,
+    "departments": [],
+    "mode": 4,
+    "name": "低频-泌尿生殖感染",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 50,
+        "width": 400,
+        "stimulation_time": 6,
+        "rest_time": 10,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "阴道内置电极"
+      }
+    ]
+  },
+  {
+    "index": 51,
+    "departments": ["妇科"],
+    "mode": 4,
+    "name": "低频-卵巢恢复",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 2,
+        "width": 250,
+        "stimulation_time": 8,
+        "rest_time": 10,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "阴道内置电极"
+      }
+    ]
+  },
+  {
+    "index": 52,
+    "departments": ["妇科"],
+    "mode": 4,
+    "name": "低频-慢性盆腔炎",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 2,
+        "width": 250,
+        "stimulation_time": 8,
+        "rest_time": 10,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "电极置于子宫穴，左下肢足三里和三阴交"
+      },
+      {
+        "waveform": 0,
+        "frequency": 100,
+        "width": 250,
+        "stimulation_time": 8,
+        "rest_time": 10,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "电极置于中极穴，左下肢足三里和三阴交"
+      }
+    ]
+  },
+  {
+    "index": 53,
+    "departments": ["妇科"],
+    "mode": 4,
+    "name": "低频-淡化疤痕",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 50,
+        "width": 300,
+        "stimulation_time": 10,
+        "rest_time": 4,
+        "rise_time": 3,
+        "fall_time": 2,
+        "total_time": 20,
+        "body_part": "电极置于疤痕周围"
+      }
+    ]
+  },
+  {
+    "index": 54,
+    "departments": [],
+    "mode": 4,
+    "name": "低频-麻醉致腹胀",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 300,
+        "stimulation_time": 6,
+        "rest_time": 8,
+        "rise_time": 2,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "电极置于骶尾两侧各一"
+      }
+    ]
+  },
+  {
+    "index": 55,
+    "departments": ["妇科"],
+    "mode": 4,
+    "name": "低频-卵巢储备功能下降",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 30,
+        "width": 300,
+        "stimulation_time": 8,
+        "rest_time": 8,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "阴道内置电极"
+      }
+    ]
+  },
+  {
+    "index": 56,
+    "departments": ["妇科"],
+    "mode": 4,
+    "name": "低频-子宫内膜增厚",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 40,
+        "width": 250,
+        "stimulation_time": 8,
+        "rest_time": 8,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "阴道内置电极"
+      }
+    ]
+  },
+  {
+    "index": 57,
+    "departments": ["妇科"],
+    "mode": 4,
+    "name": "低频-性激素水平下降",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 20,
+        "width": 250,
+        "stimulation_time": 8,
+        "rest_time": 8,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "电极置于下腹部(关元穴)、腰骶部(次髎穴)"
+      }
+    ]
+  },
+  {
+    "index": 58,
+    "departments": ["妇科"],
+    "mode": 4,
+    "name": "低频-促进泌乳",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 40,
+        "width": 300,
+        "stimulation_time": 6,
+        "rest_time": 6,
+        "rise_time": 2,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "电极置于双乳，避开乳头"
+      },
+      {
+        "waveform": 0,
+        "frequency": 40,
+        "width": 300,
+        "stimulation_time": 6,
+        "rest_time": 6,
+        "rise_time": 2,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "电极置于双乳，避开乳头"
+      }
+    ]
+  },
+  {
+    "index": 59,
+    "departments": ["妇科"],
+    "mode": 4,
+    "name": "低频-乳腺疏通",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 200,
+        "stimulation_time": 8,
+        "rest_time": 8,
+        "rise_time": 2,
+        "fall_time": 2,
+        "total_time": 20,
+        "body_part": "电极置于双乳，避开乳头"
+      },
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 200,
+        "stimulation_time": 8,
+        "rest_time": 8,
+        "rise_time": 2,
+        "fall_time": 2,
+        "total_time": 20,
+        "body_part": "电极置于双乳，避开乳头"
+      }
+    ]
+  },
+  {
+    "index": 60,
+    "departments": ["妇科"],
+    "mode": 4,
+    "name": "低频-乳胀",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 200,
+        "stimulation_time": 8,
+        "rest_time": 8,
+        "rise_time": 2,
+        "fall_time": 2,
+        "total_time": 20,
+        "body_part": "电极置于双乳，避开乳头"
+      },
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 200,
+        "stimulation_time": 8,
+        "rest_time": 8,
+        "rise_time": 2,
+        "fall_time": 2,
+        "total_time": 20,
+        "body_part": "电极置于双乳，避开乳头"
+      }
+    ]
+  },
+  {
+    "index": 61,
+    "departments": ["妇科"],
+    "mode": 4,
+    "name": "低频-乳腺炎",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 200,
+        "stimulation_time": 8,
+        "rest_time": 8,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "电极置于双乳，避开乳头"
+      },
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 200,
+        "stimulation_time": 8,
+        "rest_time": 8,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "电极置于双乳，避开乳头"
+      }
+    ]
+  },
+  {
+    "index": 62,
+    "departments": ["妇科"],
+    "mode": 4,
+    "name": "低频-尿潴留(产后)",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 40,
+        "width": 300,
+        "stimulation_time": 8,
+        "rest_time": 8,
+        "rise_time": 2,
+        "fall_time": 2,
+        "total_time": 20,
+        "body_part": "电极置于下腹部膀胱区域和骶尾部各贴一"
+      }
+    ]
+  },
+  {
+    "index": 63,
+    "departments": ["妇科"],
+    "mode": 4,
+    "name": "低频-人流后子宫恢复",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 50,
+        "width": 250,
+        "stimulation_time": 8,
+        "rest_time": 10,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "电极置于脐下双侧，腰二双侧"
+      },
+      {
+        "waveform": 0,
+        "frequency": 50,
+        "width": 250,
+        "stimulation_time": 8,
+        "rest_time": 10,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "电极置于脐下双侧，腰二双侧"
+      }
+    ]
+  },
+  {
+    "index": 64,
+    "departments": ["妇科"],
+    "mode": 4,
+    "name": "低频-子宫复旧",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 300,
+        "stimulation_time": 8,
+        "rest_time": 8,
+        "rise_time": 2,
+        "fall_time": 2,
+        "total_time": 20,
+        "body_part": "电极置于双侧骶神经位置"
+      }
+    ]
+  },
+  {
+    "index": 65,
+    "departments": ["妇科"],
+    "mode": 4,
+    "name": "低频-人流后月经少",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 50,
+        "width": 250,
+        "stimulation_time": 8,
+        "rest_time": 10,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "电极置于脐下/腰二椎左右肾俞"
+      },
+      {
+        "waveform": 0,
+        "frequency": 50,
+        "width": 250,
+        "stimulation_time": 8,
+        "rest_time": 10,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "电极置于脐下/腰二椎左右肾俞"
+      }
+    ]
+  },
+  {
+    "index": 66,
+    "departments": ["儿科"],
+    "mode": 4,
+    "name": "低频-小儿上肢支撑欠佳",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 200,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 3,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      },
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 200,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 3,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      },
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 200,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 3,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+
+  {
+    "index": 67,
+    "departments": ["儿科"],
+    "mode": 4,
+    "name": "低频-小儿肘关节伸展受限",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 5,
+        "width": 200,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      },
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 200,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 3,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 68,
+    "departments": ["儿科"],
+    "mode": 4,
+    "name": "低频-小儿伸腕伸指困难",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 5,
+        "width": 200,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      },
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 200,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 3,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 69,
+    "departments": ["儿科"],
+    "mode": 4,
+    "name": "低频-小儿肩关节旋前后伸",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 5,
+        "width": 200,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      },
+      {
+        "waveform": 0,
+        "frequency": 5,
+        "width": 200,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      },
+      {
+        "waveform": 0,
+        "frequency": 5,
+        "width": 300,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      },
+      {
+        "waveform": 0,
+        "frequency": 5,
+        "width": 300,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 70,
+    "departments": ["儿科"],
+    "mode": 4,
+    "name": "低频-小儿前臂旋前",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 300,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 3,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      },
+      {
+        "waveform": 0,
+        "frequency": 5,
+        "width": 200,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 71,
+    "departments": ["儿科"],
+    "mode": 4,
+    "name": "低频-小儿下肢肌群力量不足",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 400,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 3,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      },
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 400,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 3,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      },
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 400,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 3,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 72,
+    "departments": ["儿科"],
+    "mode": 4,
+    "name": "低频-小儿膝反张肌力弱",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 400,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 3,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      },
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 400,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 3,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 73,
+    "departments": ["儿科"],
+    "mode": 4,
+    "name": "低频-小儿膝反张-张力高",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 5,
+        "width": 400,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 74,
+    "departments": ["儿科"],
+    "mode": 4,
+    "name": "低频-小儿尖足",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 5,
+        "width": 400,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      },
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 400,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 3,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 75,
+    "departments": ["儿科"],
+    "mode": 4,
+    "name": "低频-小儿足下垂",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 400,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 3,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 76,
+    "departments": ["儿科"],
+    "mode": 4,
+    "name": "低频-小儿足内翻",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 400,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 3,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      },
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 400,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 3,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 77,
+    "departments": ["儿科"],
+    "mode": 4,
+    "name": "低频-小儿足外翻",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 5,
+        "width": 400,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      },
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 400,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 3,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 78,
+    "departments": ["儿科"],
+    "mode": 4,
+    "name": "低频-小儿抬头困难",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 300,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 3,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      },
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 300,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 3,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      },
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 300,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 3,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      },
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 300,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 3,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 79,
+    "departments": ["儿科"],
+    "mode": 4,
+    "name": "低频-小儿头背屈",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 5,
+        "width": 300,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      },
+      {
+        "waveform": 0,
+        "frequency": 5,
+        "width": 300,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 80,
+    "departments": ["儿科"],
+    "mode": 4,
+    "name": "低频-小儿弓背坐（坐姿异常）",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 300,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 3,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      },
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 300,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 3,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      },
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 400,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 3,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 81,
+    "departments": ["儿科"],
+    "mode": 4,
+    "name": "低频-小儿脊柱侧弯",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 5,
+        "width": 300,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      },
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 300,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 3,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      },
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 300,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 3,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      },
+      {
+        "waveform": 0,
+        "frequency": 5,
+        "width": 300,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 82,
+    "departments": ["儿科"],
+    "mode": 4,
+    "name": "低频-小儿头颈肌力增强",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 35,
+        "width": 300,
+        "stimulation_time": 8,
+        "rest_time": 12,
+        "rise_time": 2,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 83,
+    "departments": ["儿科"],
+    "mode": 4,
+    "name": "低频-小儿头颈解痉挛",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 5,
+        "width": 300,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 84,
+    "departments": ["儿科"],
+    "mode": 4,
+    "name": "低频-小儿头颈防止萎缩",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 25,
+        "width": 300,
+        "stimulation_time": 6,
+        "rest_time": 8,
+        "rise_time": 2,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 85,
+    "departments": ["儿科"],
+    "mode": 4,
+    "name": "低频-小儿面神经麻痹",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 40,
+        "width": 300,
+        "stimulation_time": 6,
+        "rest_time": 15,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 86,
+    "departments": ["儿科"],
+    "mode": 4,
+    "name": "低频-小儿吞咽",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 40,
+        "width": 300,
+        "stimulation_time": 6,
+        "rest_time": 15,
+        "rise_time": 2,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 87,
+    "departments": ["儿科"],
+    "mode": 4,
+    "name": "低频-小儿上肢肌力增强",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 200,
+        "stimulation_time": 8,
+        "rest_time": 15,
+        "rise_time": 3,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 88,
+    "departments": ["儿科"],
+    "mode": 4,
+    "name": "低频-小儿上肢解痉挛",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 5,
+        "width": 200,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 89,
+    "departments": ["儿科"],
+    "mode": 4,
+    "name": "低频-小儿上肢防止萎缩",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 35,
+        "width": 200,
+        "stimulation_time": 5,
+        "rest_time": 8,
+        "rise_time": 2,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 90,
+    "departments": ["儿科"],
+    "mode": 4,
+    "name": "低频-小儿下肢肌力增强",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 400,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 3,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 91,
+    "departments": ["儿科"],
+    "mode": 4,
+    "name": "低频-小儿下肢解痉挛",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 5,
+        "width": 400,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 92,
+    "departments": ["儿科"],
+    "mode": 4,
+    "name": "低频-小儿下肢防止萎缩",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 35,
+        "width": 400,
+        "stimulation_time": 5,
+        "rest_time": 8,
+        "rise_time": 2,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 93,
+    "departments": ["儿科"],
+    "mode": 4,
+    "name": "低频-小儿躯干肌力增强",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 300,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 3,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 94,
+    "departments": ["儿科"],
+    "mode": 4,
+    "name": "低频-小儿躯干解痉挛",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 5,
+        "width": 300,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 95,
+    "departments": ["儿科"],
+    "mode": 4,
+    "name": "低频-小儿躯干防止萎缩",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 35,
+        "width": 300,
+        "stimulation_time": 5,
+        "rest_time": 8,
+        "rise_time": 2,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 96,
+    "departments": ["儿科"],
+    "mode": 4,
+    "name": "低频-小儿慢性疼痛",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 10,
+        "width": 200,
+        "stimulation_time": 1,
+        "rest_time": 0,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 97,
+    "departments": ["儿科"],
+    "mode": 4,
+    "name": "低频-小儿正中神经刺激",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 40,
+        "width": 300,
+        "stimulation_time": 40,
+        "rest_time": 20,
+        "rise_time": 0,
+        "fall_time": 0,
+        "total_time": 30,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  },
+  {
+    "index": 98,
+    "departments": ["妇科"],
+    "mode": 4,
+    "name": "低频-反复泌尿生殖感染",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 50,
+        "width": 400,
+        "stimulation_time": 6,
+        "rest_time": 10,
+        "rise_time": 1,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "阴道内置电极"
+      }
+    ]
+  },
+  {
+    "index": 99,
+    "departments": ["妇科"],
+    "mode": 4,
+    "name": "低频-术后麻醉致腹胀",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 300,
+        "stimulation_time": 6,
+        "rest_time": 8,
+        "rise_time": 2,
+        "fall_time": 0,
+        "total_time": 20,
+        "body_part": "电极置于骶尾两侧各一"
+      }
+    ]
+  },
+  {
+    "index": 100,
+    "departments": ["儿科"],
+    "mode": 4,
+    "name": "低频-小儿肩关节半脱位",
+    "channels": [
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 200,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 3,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      },
+      {
+        "waveform": 0,
+        "frequency": 60,
+        "width": 200,
+        "stimulation_time": 10,
+        "rest_time": 10,
+        "rise_time": 3,
+        "fall_time": 1,
+        "total_time": 20,
+        "body_part": "根据具体治疗情况及身体部位进行选择"
+      }
+    ]
+  }
+]
+
+
+
+
+

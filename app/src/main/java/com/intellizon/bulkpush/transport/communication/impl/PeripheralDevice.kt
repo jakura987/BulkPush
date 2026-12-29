@@ -40,9 +40,14 @@ class PeripheralDevice constructor(
         return EntryPoints.get(this, T::class.java)
     }
 
-    private val communicator: AbsDeviceCommunicator by lazy {
-        communicatorFactory.create(this).apply {
-            setDevice(this@PeripheralDevice)
+    // 与连接状态共用锁。断开后组件可能已被移除，清理路径不能再调用工厂。
+    private var activeCommunicator: AbsDeviceCommunicator? = null
+
+    private fun connectedCommunicator(): AbsDeviceCommunicator? = synchronized(lock) {
+        if (!status.connected) return@synchronized null
+        activeCommunicator ?: communicatorFactory.create(this).also {
+            it.setDevice(this)
+            activeCommunicator = it
         }
     }
 
@@ -271,7 +276,7 @@ class PeripheralDevice constructor(
                         Timber.tag("PeripheralDevice").v("${deviceInfo.name} - receive Data")
                         bytes?.let {
                             try {
-                                communicator().feedReceivedData(it)
+                                connectedCommunicator()?.feedReceivedData(it)
                             } catch (e: Exception) {
                                 Timber.tag("PeripheralDevice").e(e, "${info()} feedReceivedData failed")
                             }
@@ -292,15 +297,13 @@ class PeripheralDevice constructor(
         return deviceInfo.address
     }
 
-    override fun communicator(): AbsDeviceCommunicator {
-        return communicator.apply {
-            this.setDevice(this@PeripheralDevice)
-        }
-    }
+    override fun communicator(): AbsDeviceCommunicator =
+        checkNotNull(connectedCommunicator()) { "子机尚未连接或已断开" }
 
     override fun protocol(): ICommunicationProtocol {
+        val current = communicator()
         return hilt().getCommunicateProtocol().apply {
-            setCommunicator(communicator)
+            setCommunicator(current)
         }
     }
 
@@ -315,10 +318,13 @@ class PeripheralDevice constructor(
     }
 
     override fun disconnect() {
-        synchronized(lock) {
+        val closing = synchronized(lock) {
             if (!onConnecting && !status.connected) return
             onConnecting = false
+            val existing = activeCommunicator
+            activeCommunicator = null
             status.connected = false
+            existing
         }
         disconnection?.dispose()
         disconnection = null
@@ -333,7 +339,7 @@ class PeripheralDevice constructor(
         try {
             deviceInfo.peripheral.disconnect()
         } finally {
-            communicator.shutdown()
+            closing?.shutdown()
         }
     }
 

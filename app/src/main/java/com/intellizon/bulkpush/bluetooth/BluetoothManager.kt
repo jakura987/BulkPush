@@ -37,7 +37,7 @@ class BluetoothManager @Inject constructor(
         require(namePrefix.isNotBlank())
         val matcher = ScanMatcher {
             ObservableTransformer<ScanData, ScanData> { stream ->
-                stream.filter { it.bluetoothDevice.name?.startsWith(namePrefix) == true }
+                stream.filter { matchesDevicePrefix(it.bluetoothDevice.name, namePrefix) }
             }
         }
         return bluetooth.scan(matcher, scanTimeout) { true }
@@ -88,3 +88,6 @@ class BluetoothManager @Inject constructor(
         protocol.saveTherapy(dto)
     }
 }
+
+internal fun matchesDevicePrefix(name: String?, prefix: String): Boolean =
+    name?.startsWith(prefix, ignoreCase = true) == true

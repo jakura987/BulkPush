@@ -21,6 +21,10 @@ class SDU private constructor(sync: Byte = SYNC_FLAG, subSync: Byte = SYNC_FLAG2
 
         const val PDU_DATA_SIZE = 150
 
+        // 错误回包的类型最高位置 1，匹配请求时忽略该位，原始帧保留错误标志。
+        internal fun replyKey(command: Byte, type: Byte) =
+            ByteUtil.getIntFromBytesBigEndian(command, (type.toInt() and 0x7f).toByte())
+
         private fun checksum(pdu: PDU): Byte {
             var sum: Byte = pdu.length.toByte()
             sum = (sum + pdu.command).toByte()
@@ -74,7 +78,7 @@ class SDU private constructor(sync: Byte = SYNC_FLAG, subSync: Byte = SYNC_FLAG2
         internal set
 
     val composeCmd:Int
-        get() = ByteUtil.getIntFromBytes(pdu.command, pdu.commandType)
+        get() = replyKey(pdu.command, pdu.commandType)
 
     /**
      * 指令内容

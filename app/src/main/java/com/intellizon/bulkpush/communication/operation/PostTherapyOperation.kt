@@ -13,12 +13,15 @@ import com.intellizon.bulkpush.entity.TherapyParamMode
 import com.intellizon.bulkpush.transport.communication.CommunicateBundle
 import com.intellizon.bulkpush.transport.communication.Device
 import com.intellizon.bulkpush.transport.communication.dataunit.SDU
+import com.intellizon.bulkpush.transport.communication.error.CommunicateError
 import com.intellizon.bulkpush.utils.ByteUtil
 import io.reactivex.Observable
 import io.reactivex.ObservableTransformer
 import io.reactivex.Single
 
 private typealias Transfer = CommunicateBundle<TherapyDetailDto>
+
+internal class FrameTimeout(val stage: String, val waitedMs: Int, cause: Throwable) : Exception(cause)
 
 /** 一代单方案发送。普通推送和推送并保存仅主命令不同。 */
 open class PostTherapyOperation :
@@ -28,6 +31,7 @@ open class PostTherapyOperation :
 
     private companion object {
         const val TIMEOUT_MS = 200
+        const val SAVE_GRACE_MS = 1000
         const val PAGE_BYTES = 29
     }
 
@@ -39,7 +43,7 @@ open class PostTherapyOperation :
             val channels = channelsOf(detail)
 
             // concatMapSingle 只在上一个包的应答完成后才启动下一次写入。
-            val frames = sequence {
+            val frames = buildList {
                 val name = coder.encodeName(detail)
                 val length = name[0].toInt() and 0xff
                 val pages = maxOf(1, (length + PAGE_BYTES - 1) / PAGE_BYTES)
@@ -50,18 +54,30 @@ open class PostTherapyOperation :
                     payload[2] = page.toByte()
                     val start = 1 + page * PAGE_BYTES
                     name.copyInto(payload, 3, start, minOf(start + PAGE_BYTES, name.size))
-                    yield(SDU.create(cmd, THERAPY.TYPE_NAME, payload))
+                    add("名称第${page + 1}包" to SDU.create(cmd, THERAPY.TYPE_NAME, payload))
                 }
-                yield(SDU.create(cmd, THERAPY.TYPE_BASIC, coder.encodeBasicSettings(detail)))
+                add("基础参数" to SDU.create(cmd, THERAPY.TYPE_BASIC, coder.encodeBasicSettings(detail)))
                 for (channel in channels) {
-                    yield(SDU.create(cmd, THERAPY.TYPE_CHANNEL, coder.encodeChannel(mode, channel)))
-                    yield(description(channel))
+                    val label = "通道${'A' + (channel.channelName - 1)}"
+                    add("${label}参数" to SDU.create(cmd, THERAPY.TYPE_CHANNEL, coder.encodeChannel(mode, channel)))
+                    add("${label}部位描述" to description(channel))
                 }
             }
-            Observable.fromIterable(frames.asIterable())
-                .concatMapSingle { frame ->
+            Observable.fromIterable(frames)
+                .concatMapSingle { (stage, frame) ->
+                    val type = frame.pdu.commandType
+                    val lastSave = cmd == THERAPY.CMD_SAVE && frame === frames.last().second
                     transfer.communicator.write(frame, TIMEOUT_MS).flatMap {
-                        transfer.communicator.waitResult(cmd, frame.pdu.commandType, TIMEOUT_MS)
+                        // 仅延长最后一帧的应答等待，绝不重新写入或跳过确认。
+                        val ack = transfer.communicator.waitResult(cmd, type, TIMEOUT_MS)
+                        ack.onErrorResumeNext { error ->
+                            if (lastSave && error is CommunicateError.Timeout) {
+                                transfer.communicator.waitResult(cmd, type, SAVE_GRACE_MS)
+                            } else Single.error(error)
+                        }.onErrorResumeNext { error ->
+                            val waited = TIMEOUT_MS + if (lastSave) SAVE_GRACE_MS else 0
+                            Single.error(if (error is CommunicateError.Timeout) FrameTimeout(stage, waited, error) else error)
+                        }
                     }
                 }
                 .ignoreElements()

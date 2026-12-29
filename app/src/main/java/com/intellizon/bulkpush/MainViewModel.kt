@@ -6,7 +6,13 @@ import androidx.lifecycle.ViewModel
 import com.intellizon.bulkpush.bluetooth.BluetoothManager
 import com.intellizon.bulkpush.bluetooth.ConnectionQueue
 import com.intellizon.bulkpush.bluetooth.ConnectionQueue.State
-import com.intellizon.bulkpush.transport.communication.Device
+import com.intellizon.bulkpush.therapy.Plan
+import com.intellizon.bulkpush.therapy.BatchPush
+import com.intellizon.bulkpush.therapy.BatchStatus
+import com.intellizon.bulkpush.therapy.TherapyLibrary
+import com.intellizon.bulkpush.therapy.sendOne
+import io.reactivex.Single
+import io.reactivex.schedulers.Schedulers
 import com.uber.rxcentralble.ScanData
 import dagger.hilt.android.lifecycle.HiltViewModel
 import io.reactivex.Observable
@@ -16,7 +22,7 @@ import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
 @HiltViewModel
-class MainViewModel @Inject constructor(private val bluetooth: BluetoothManager) : ViewModel() {
+class MainViewModel @Inject constructor(private val bluetooth: BluetoothManager, private val library: TherapyLibrary) : ViewModel() {
     data class Screen(val rows: List<ConnectionQueue.Row>, val scanning: Boolean, val message: String)
     val screen = MutableLiveData(Screen(emptyList(), false, ""))
     private val queue = ConnectionQueue()
@@ -25,6 +31,55 @@ class MainViewModel @Inject constructor(private val bluetooth: BluetoothManager)
     private var scan: Disposable? = null
     private var message = ""
     var showingSearch = false
+
+    val plans = MutableLiveData<List<Plan>>()
+    var chosenPlan: String? = null
+    var band: String? = null
+    var department: String? = null
+    var channel = 0
+    private val loading = Single.fromCallable { library.plans }
+        .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread())
+        .subscribe({ plans.value = it }, { plans.value = emptyList() })
+
+    internal val batch = MutableLiveData<BatchStatus?>(null)
+    private var runner: BatchPush? = null
+    val busy get() = batch.value?.busy == true
+
+    fun departmentPlans(name: String) = library.departmentPlans(name)
+
+    fun saveDepartment(name: String, codes: Set<String>) {
+        library.saveDepartment(name, codes)
+        department = name
+    }
+
+    data class Selection(val department: String?, val plans: List<Plan>) {
+        val title = department ?: plans.single().detail.name
+    }
+
+    fun selection(): Selection? {
+        val name = department
+        val group = if (name != null) departmentPlans(name)
+            else plans.value.orEmpty().filter { it.code == chosenPlan }
+        return if (group.isEmpty()) null else Selection(name, group)
+    }
+
+    fun sendSelection(selected: Selection, devices: List<ConnectionQueue.Row>): Boolean {
+        if (busy || selected != selection() || devices.isEmpty() ||
+            !queue.rows.filter { it.state == State.READY }.containsAll(devices)) return false
+        runner = BatchPush(selected.title, selected.plans, devices, AndroidSchedulers.mainThread(), { address, plan ->
+            sendOne(address, plan, bluetooth::connectedDevices, { it.address() }, bluetooth::saveTherapy)
+        }) { batch.value = it }
+        runner?.start()
+        return true
+    }
+
+    fun stopBatch() = runner?.stop("已手动停止")
+
+    fun dismissBatch() {
+        if (batch.value?.busy == true) return
+        runner = null
+        batch.value = null
+    }
 
     private fun render() {
         screen.value = Screen(queue.rows, scan != null, message)
@@ -97,6 +152,7 @@ class MainViewModel @Inject constructor(private val bluetooth: BluetoothManager)
     }
 
     fun disconnect(address: String, state: State = State.DISCONNECTED) {
+        runner?.disconnected(address)
         sessions.remove(address)?.dispose()
         bluetooth.release(address)
         queue.update(address, state)
@@ -106,6 +162,7 @@ class MainViewModel @Inject constructor(private val bluetooth: BluetoothManager)
     fun disconnectAll(reason: String = "") {
         scan?.dispose()
         scan = null
+        runner?.stop("连接中断")
         sessions.values.forEach { it.dispose() }
         sessions.clear()
         bluetooth.releaseAll()
@@ -115,5 +172,8 @@ class MainViewModel @Inject constructor(private val bluetooth: BluetoothManager)
         render()
     }
 
-    override fun onCleared() = disconnectAll()
+    override fun onCleared() {
+        loading.dispose()
+        disconnectAll()
+    }
 }

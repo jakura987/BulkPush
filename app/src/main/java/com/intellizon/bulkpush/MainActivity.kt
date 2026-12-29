@@ -28,12 +28,16 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import com.intellizon.bulkpush.bluetooth.ConnectionQueue.State
+import com.intellizon.bulkpush.databinding.PushHeaderBinding
+import com.intellizon.bulkpush.therapy.BatchStatus
 import com.intellizon.bulkpush.databinding.ActivityMainBinding
 import com.intellizon.bulkpush.databinding.ItemDeviceBinding
+import com.intellizon.bulkpush.therapy.PlanPanel
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
+    private lateinit var panel: PlanPanel
     private lateinit var ui: ActivityMainBinding
     private val model by viewModels<MainViewModel>()
     private val prefs by lazy { getSharedPreferences("bluetooth", MODE_PRIVATE) }
@@ -67,24 +71,18 @@ class MainActivity : AppCompatActivity() {
         setContentView(ui.root)
         ViewCompat.setOnApplyWindowInsetsListener(ui.root) { view, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
-            view.setPadding(bars.left, 0, bars.right, bars.bottom)
-            (ui.searchPage.layoutParams as android.widget.FrameLayout.LayoutParams).apply {
-                val margin = bars.top + (6 * resources.displayMetrics.density).toInt()
-                if (topMargin != margin) {
-                    topMargin = margin
-                    ui.searchPage.layoutParams = this
-                }
-            }
+            view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
             insets
         }
         onBackPressedDispatcher.addCallback(this, backToHome)
         ContextCompat.registerReceiver(this, bluetoothState,
             IntentFilter(BluetoothAdapter.ACTION_STATE_CHANGED), ContextCompat.RECEIVER_EXPORTED)
         showSearch(model.showingSearch)
+        panel = PlanPanel(ui, model, this, ::renderPush)
         model.screen.observe(this, ::render)
         ui.filter.doAfterTextChanged { model.screen.value?.let(::render) }
         ui.setName.setOnClickListener { editPrefix() }
-        ui.search.setOnClickListener { startSearch() }
+        ui.search.setOnClickListener { showSearch(true) }
         ui.refresh.setOnClickListener {
             if (model.screen.value?.scanning == true) model.stopScan() else startSearch()
         }
@@ -99,7 +97,13 @@ class MainActivity : AppCompatActivity() {
                 else -> "当前没有连接的设备"
             })
         }
-        ui.push.setOnClickListener { message("批量推送功能尚未接入") }
+        ui.push.setOnClickListener {
+            model.selection()?.let { selectDevices(it) }
+        }
+        model.batch.observe(this) {
+            renderPush()
+            renderBatch(it)
+        }
     }
 
     private fun editPrefix() {
@@ -124,6 +128,8 @@ class MainActivity : AppCompatActivity() {
             }
             if (value != prefix) model.stopPending()
             prefs.edit().putString("prefix", value).apply()
+            ui.setName.text = "名称前缀 · $value"
+            model.screen.value?.let(::render)
             dialog.dismiss()
             message("已保存：$value")
         }
@@ -152,14 +158,17 @@ class MainActivity : AppCompatActivity() {
         backToHome.isEnabled = show
         ui.home.isVisible = !show
         ui.searchPage.isVisible = show
+        ui.pageTitle.text = if (show) "设备管理" else "方案推送"
+        ui.search.isVisible = !show
+        ui.setName.isVisible = show
+        ui.setName.text = "名称前缀 · $prefix"
     }
 
     @SuppressLint("SetTextI18n")
     private fun render(screen: MainViewModel.Screen) {
         val connected = screen.rows.filter { it.state == State.READY }
         val count = connected.size
-        ui.connected.text = if (count == 0) "无已连接设备" else
-            "已连接 $count 台\n" + connected.joinToString("\n") { it.name }
+        renderPush()
         ui.count.text = "已连接设备：$count 台"
         ui.refresh.text = if (screen.scanning) "停止搜索" else "搜索设备"
         ui.progress.visibility = if (screen.scanning) View.VISIBLE else View.INVISIBLE
@@ -187,12 +196,108 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun readyDevices() = model.screen.value?.rows.orEmpty().filter { it.state == State.READY }
+
+    @SuppressLint("SetTextI18n")
+    private fun renderPush() {
+        if (!::panel.isInitialized) return
+        val devices = readyDevices()
+        val department = model.department
+        val count = department?.let { model.departmentPlans(it).size } ?: 0
+        ui.search.text = if (devices.isEmpty()) "设备管理" else "设备管理  ·  ${devices.size} 台在线"
+        ui.search.isEnabled = !model.busy
+        ui.push.isEnabled = !model.busy && (if (department == null) panel.selected != null else count > 0)
+        ui.push.text = when {
+            model.busy -> "推送中…"
+            department != null -> "批量推送$department（$count 个方案）"
+            else -> "推送并保存"
+        }
+    }
+
+    @SuppressLint("SetTextI18n")
+    private fun selectDevices(selection: MainViewModel.Selection) {
+        val devices = readyDevices()
+        if (devices.isEmpty()) {
+            message("请先连接子机，再返回选择推送设备")
+            return showSearch(true)
+        }
+        val checked = BooleanArray(devices.size)
+        val plans = selection.plans
+        val header = PushHeaderBinding.inflate(layoutInflater)
+        header.title.text = "${selection.title} · 选择子机（可多选）"
+        val scope = if (selection.department == null) {
+            val plan = plans.single()
+            "${plan.code} · ${plan.channels.size} 通道 · ${plan.detail.maxTime()} 分钟"
+        } else {
+            val low = plans.count { it.low }
+            "每台保存全部 ${plans.size} 个方案（低频 $low，中频 ${plans.size - low}）"
+        }
+        val fallback = plans.filter { it.fallback.isNotEmpty() }
+        header.warning.isVisible = fallback.isNotEmpty()
+        if (fallback.isNotEmpty()) {
+            header.warning.text = "以下通道使用默认部位描述（索引 0）\n" +
+                fallback.joinToString("、") { "${it.code}（${it.fallback.joinToString("、")}）" }
+        }
+        val dialog = AlertDialog.Builder(this)
+            .setCustomTitle(header.root)
+            .setMultiChoiceItems(devices.map { "${it.name}    ${it.address}" }.toTypedArray(), checked, null)
+            .setNegativeButton("取消", null)
+            .setNeutralButton("全选", null)
+            .setPositiveButton("推送") { _, _ ->
+                val selected = devices.filterIndexed { i, _ -> checked[i] }
+                if (!hasPermissions() || !model.sendSelection(selection, selected)) {
+                    message("方案、连接或权限已变化，未开始推送，请重新选择")
+                }
+            }.show()
+        fun refresh() {
+            val count = checked.count { it }
+            dialog.getButton(AlertDialog.BUTTON_NEUTRAL).text = if (count == devices.size) "清空" else "全选"
+            header.summary.text = "$scope · 已选 $count 台"
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).isEnabled = count > 0
+        }
+        dialog.listView.setOnItemClickListener { list, _, i, _ ->
+            checked[i] = (list as android.widget.ListView).isItemChecked(i)
+            refresh()
+        }
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
+            checked.fill(!checked.all { it })
+            checked.indices.forEach { i -> dialog.listView.setItemChecked(i, checked[i]) }
+            refresh()
+        }
+        refresh()
+    }
+
+    private var batchDialog: AlertDialog? = null
+
+    private fun renderBatch(status: BatchStatus?) {
+        if (status == null) {
+            batchDialog?.dismiss()
+            batchDialog = null
+            return
+        }
+        val dialog = batchDialog ?: AlertDialog.Builder(this)
+            .setTitle(status.title)
+            .setMessage(status.message)
+            .setCancelable(false)
+            .setPositiveButton("完成", null)
+            .show().also { batchDialog = it }
+        dialog.setTitle(status.title)
+        dialog.setMessage(status.message)
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).apply {
+            text = if (status.busy) "停止推送" else "完成"
+            setOnClickListener {
+                if (status.busy) model.stopBatch() else model.dismissBatch()
+            }
+        }
+    }
+
     override fun onStop() {
         if (!isChangingConfigurations && model.screen.value?.scanning == true) model.stopScan()
         super.onStop()
     }
 
     override fun onDestroy() {
+        batchDialog?.dismiss()
         unregisterReceiver(bluetoothState)
         super.onDestroy()
     }

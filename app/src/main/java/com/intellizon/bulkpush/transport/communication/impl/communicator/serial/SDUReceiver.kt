@@ -28,7 +28,6 @@ class SDUReceiver @Inject constructor(
 
     private val packetQueue: BlockingQueue<Packet<ByteArray>> = LinkedBlockingQueue()
 
-    private val sduReceiveQueue = SDUReceiveQueue(minTimeout, this, btName)
 
     private val running: AtomicBoolean = AtomicBoolean(true)
 
@@ -44,6 +43,9 @@ class SDUReceiver @Inject constructor(
      * a compose listener for all listeners, deliver
      * */
     val msgListeners: MsgListener.Listeners = MsgListener.Listeners(msgExecutorService)
+    private val sduReceiveQueue = SDUReceiveQueue(minTimeout) { sdu ->
+        msgListeners.onMsgReceived(sdu.pdu.command, Packet(sdu))
+    }
 
 
     private val workerJob: Runnable = Runnable {

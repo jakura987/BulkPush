@@ -205,11 +205,19 @@ class SerialCommunicator @Inject constructor(
     override fun waitResult(cmd: Byte, cmdType: Byte, timeoutMs: Int): Single<SDU> {
         return Single.create<SDU> { emitter ->
 
+            val start = System.nanoTime()
             val sdu = sduReceiver.read(cmd, cmdType, timeoutMs)
+            if (sdu != null && com.intellizon.bulkpush.BuildConfig.DEBUG) {
+                android.util.Log.d("BulkPushAck", "reply cmd=%02X/%02X elapsed=%dms".format(
+                    cmd, sdu.pdu.commandType, (System.nanoTime() - start) / 1_000_000))
+            }
             if (sdu == null) {
-                emitter.onError(CommunicateError.Timeout(cmd, cmdType, timeoutMs))
+                if (com.intellizon.bulkpush.BuildConfig.DEBUG && !emitter.isDisposed) {
+                    android.util.Log.w("BulkPushAck", "timeout cmd=%02X/%02X wait=%dms".format(cmd, cmdType, timeoutMs))
+                }
+                emitter.tryOnError(CommunicateError.Timeout(cmd, cmdType, timeoutMs))
             } else if (sdu.pdu.commandType != cmdType) {
-                emitter.onError(CommunicateError.BusinessFail(cmd, cmdType, sdu))
+                emitter.tryOnError(CommunicateError.BusinessFail(cmd, cmdType, sdu))
             } else {
                 Timber.tag(tag)
                     .i("$btName TTTT: received ${ByteUtil.byteToHex(cmd)} ${ByteUtil.byteToHex(cmdType)} - ${ByteUtil.bytesToHex(sdu.toBytes())}")

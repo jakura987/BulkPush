@@ -1,0 +1,204 @@
+package com.intellizon.bulkpush.therapy
+
+import android.annotation.SuppressLint
+import android.content.res.ColorStateList
+import android.graphics.Color
+import android.graphics.Typeface
+import android.view.Gravity
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.BaseAdapter
+import android.widget.GridLayout
+import android.widget.LinearLayout
+import android.widget.TextView
+import androidx.appcompat.widget.PopupMenu
+import com.google.android.material.button.MaterialButton
+import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
+import androidx.lifecycle.LifecycleOwner
+import com.intellizon.bulkpush.MainViewModel
+import com.intellizon.bulkpush.R
+import com.intellizon.bulkpush.databinding.ActivityMainBinding
+import com.intellizon.bulkpush.databinding.ItemPlanBinding
+import com.intellizon.bulkpush.entity.Waveform
+
+@SuppressLint("SetTextI18n")
+class PlanPanel(
+    private val ui: ActivityMainBinding,
+    private val model: MainViewModel,
+    owner: LifecycleOwner,
+    private val onChange: () -> Unit
+) {
+    private val context = ui.root.context
+    private val accent = Color.parseColor("#00786F")
+    private val muted = Color.parseColor("#5B707B")
+
+    private var items = emptyList<Plan>()
+    var selected: Plan? = null
+        private set
+    private val adapter = object : BaseAdapter() {
+        override fun getCount() = items.size
+        override fun getItem(position: Int) = items[position]
+        override fun getItemId(position: Int) = position.toLong()
+        override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+            val row = convertView?.let { ItemPlanBinding.bind(it) }
+                ?: ItemPlanBinding.inflate(LayoutInflater.from(context), parent, false)
+            val plan = items[position]
+            row.name.text = plan.title
+            row.meta.text = "${plan.code}    ·    ${plan.channels.size} 通道    ·    ${plan.detail.maxTime()} 分钟"
+            badge(row.type, plan)
+            row.root.setBackgroundResource(if (plan == selected) R.drawable.selected else 0)
+            row.root.isSelected = plan == selected
+            return row.root
+        }
+    }
+
+    init {
+        ui.plans.adapter = adapter
+        ui.plans.emptyView = ui.empty
+        ui.plans.setOnItemClickListener { _, _, pos, _ -> choose(items[pos]) }
+        ui.bandFilter.setOnClickListener {
+            dropdown(it, "全部", listOf("低频", "中频"), model.band) { band ->
+                model.band = band
+                if (band == null) model.department = null
+                filter()
+            }
+        }
+        ui.departmentFilter.setOnClickListener {
+            val departments = model.plans.value.orEmpty().flatMap { plan -> plan.departments }.distinct()
+            dropdown(it, "全部科室", departments, model.department) { dept ->
+                if (dept == null) {
+                    model.department = null
+                    filter()
+                } else {
+                    showDepartmentDialog(context, dept, model.plans.value.orEmpty(), model.departmentPlans(dept)) { codes ->
+                        model.saveDepartment(dept, codes)
+                        filter()
+                    }
+                }
+            }
+        }
+        ui.query.doAfterTextChanged { filter() }
+        model.plans.observe(owner) { filter() }
+    }
+
+    private fun badge(view: TextView, plan: Plan) {
+        view.text = plan.band
+        view.setTextColor(if (plan.low) accent else Color.parseColor("#5B4AA4"))
+        view.setBackgroundResource(if (plan.low) R.drawable.accent_tag else R.drawable.mid_tag)
+    }
+
+    private fun dropdown(anchor: View, reset: String, options: List<String>, current: String?, select: (String?) -> Unit) {
+        ui.query.clearFocus()
+        PopupMenu(context, anchor).apply {
+            (listOf(null) + options).forEachIndexed { index, value ->
+                menu.add(0, index, index, value ?: reset).apply {
+                    isCheckable = true
+                    isChecked = value == current
+                    setOnMenuItemClickListener {
+                        select(value)
+                        true
+                    }
+                }
+            }
+            show()
+        }
+    }
+
+    private fun styleFilter(button: MaterialButton, label: String, active: Boolean) {
+        button.text = label
+        button.isSelected = active
+        button.backgroundTintList = ColorStateList.valueOf(if (active) accent else Color.TRANSPARENT)
+        button.setTextColor(if (active) Color.WHITE else muted)
+        button.iconTint = button.textColors
+    }
+
+    private fun filter() {
+        val all = model.plans.value ?: return
+        val query = ui.query.text.toString().trim()
+        val group = model.department?.let(model::departmentPlans) ?: all
+        items = group.filter { (model.band == null || it.band == model.band) && it.matches(query) }
+        styleFilter(ui.bandFilter, model.band ?: "全部", model.band != null || model.department == null)
+        styleFilter(ui.departmentFilter, model.department ?: "全部科室", model.department != null)
+        ui.total.text = "${items.size} 个方案"
+        ui.empty.text = if (all.isEmpty()) "方案库加载失败" else "没有匹配的方案"
+        choose(items.find { it.code == model.chosenPlan } ?: items.firstOrNull())
+        ui.plans.setSelection(0)
+    }
+
+    private fun choose(plan: Plan?) {
+        selected = plan
+        if (model.chosenPlan != plan?.code) model.channel = 0
+        model.chosenPlan = plan?.code
+        adapter.notifyDataSetChanged()
+        ui.details.isVisible = plan != null
+        ui.noPlan.isVisible = plan == null
+        if (plan != null) {
+            badge(ui.band, plan)
+            ui.code.text = plan.code
+            ui.planTitle.text = plan.title
+            ui.duration.text = "${plan.channels.size} 通道     /     ${plan.detail.maxTime()} 分钟"
+            ui.details.scrollTo(0, 0)
+            showChannel(plan, model.channel)
+        }
+        onChange()
+    }
+
+    private fun dp(value: Int) = (context.resources.displayMetrics.density * value).toInt()
+
+    private fun showChannel(plan: Plan, index: Int) {
+        model.channel = index
+        ui.channels.removeAllViews()
+        plan.channels.forEachIndexed { i, channel ->
+            val tab = TextView(context).apply {
+                text = "通道 " + ('A' + (channel.channelName - 1))
+                setTextColor(if (i == index) accent else muted)
+                textSize = 16f
+                gravity = Gravity.CENTER
+                setBackgroundResource(if (i == index) R.drawable.selected else 0)
+                setOnClickListener { showChannel(plan, i) }
+            }
+            ui.channels.addView(tab, dp(80), dp(44))
+        }
+        val c = plan.channels[index]
+        ui.metrics.removeAllViews()
+        fun metric(title: String, value: String) {
+            val cell = LinearLayout(context).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(dp(16), dp(13), dp(4), dp(13))
+                addView(TextView(context).apply { text = title; textSize = 15f; setTextColor(muted) })
+                addView(TextView(context).apply {
+                    text = value
+                    textSize = 19f
+                    setPadding(0, dp(4), 0, 0)
+                    setTextColor(Color.parseColor("#142F3B"))
+                    setTypeface(null, Typeface.BOLD)
+                })
+            }
+            ui.metrics.addView(cell, GridLayout.LayoutParams().apply {
+                width = 0
+                columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f)
+            })
+        }
+        metric("波形", when (c.waveform) {
+            Waveform.BIPHASIC_SQUARE -> "双相方波"
+            Waveform.UNIPHASIC_SQUARE -> "单相方波"
+            else -> "波形 ${c.waveform}"
+        })
+        metric("时长", "${c.totalTime} 分钟")
+        metric("工作 / 休息", "${c.sustainTime ?: 0} / ${c.restTime ?: 0} 秒")
+        if (plan.low) {
+            metric("频率", "${c.frequencyMin} Hz")
+            metric("脉宽", "${c.width} μs")
+            metric("波升 / 波降", "${c.riseTime ?: 0} / ${c.fallTime ?: 0} ms")
+        } else {
+            metric("频率 A", "${c.frequencyMin} Hz")
+            metric("频率 B", "${c.frequencyMax} Hz")
+            metric("频差周期", "${plan.detail.frequencyShift} 秒")
+        }
+        ui.part.text = c.partDescription
+        ui.fallback.isVisible = plan.fallback.isNotEmpty()
+        ui.fallback.text = "通道 ${plan.fallback.joinToString("、")} 的描述未匹配到索引，子机将使用默认部位描述。"
+    }
+}

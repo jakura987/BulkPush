@@ -1,7 +1,11 @@
 package com.intellizon.bulkpush.bluetooth
 
-/** 同时保留多台连接，逐台完成 GATT 初始化。状态只在主线程更新。 */
+/** 只限制正在进行的 GATT 初始化，已连接设备不占用名额。状态只在主线程更新。 */
 class ConnectionQueue {
+    private companion object {
+        const val MAX_PARALLEL_CONNECTS = 2
+    }
+
     enum class State(val label: String) {
         WAITING("等待连接"), CONNECTING("连接中"), READY("已连接"),
         FAILED("连接失败"), DISCONNECTED("已断开")
@@ -21,7 +25,7 @@ class ConnectionQueue {
     }
 
     fun next(): String? {
-        if (entries.values.any { it.state == State.CONNECTING }) return null
+        if (entries.values.count { it.state == State.CONNECTING } >= MAX_PARALLEL_CONNECTS) return null
         val next = entries.values.firstOrNull { it.state == State.WAITING } ?: return null
         entries[next.address] = next.copy(state = State.CONNECTING)
         return next.address
