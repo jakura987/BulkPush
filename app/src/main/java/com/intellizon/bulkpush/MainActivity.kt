@@ -23,7 +23,6 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.location.LocationManagerCompat
-import androidx.core.widget.doAfterTextChanged
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
@@ -61,8 +60,8 @@ class MainActivity : AppCompatActivity() {
             }
         }
     }
-    private val backToHome = object : OnBackPressedCallback(false) {
-        override fun handleOnBackPressed() = showSearch(false)
+    private val backToDevices = object : OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() = panel.showDevices()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -74,19 +73,17 @@ class MainActivity : AppCompatActivity() {
             view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
             insets
         }
-        onBackPressedDispatcher.addCallback(this, backToHome)
+        onBackPressedDispatcher.addCallback(this, backToDevices)
         ContextCompat.registerReceiver(this, bluetoothState,
             IntentFilter(BluetoothAdapter.ACTION_STATE_CHANGED), ContextCompat.RECEIVER_EXPORTED)
-        showSearch(model.showingSearch)
+        ui.setName.text = "名称前缀 · $prefix"
         panel = PlanPanel(ui, model, this, ::renderPush)
         model.screen.observe(this, ::render)
-        ui.filter.doAfterTextChanged { model.screen.value?.let(::render) }
         ui.setName.setOnClickListener { editPrefix() }
-        ui.search.setOnClickListener { showSearch(true) }
         ui.refresh.setOnClickListener {
             if (model.screen.value?.scanning == true) model.stopScan() else startSearch()
         }
-        ui.back.setOnClickListener { showSearch(false) }
+        ui.backToDevices.setOnClickListener { panel.showDevices() }
         ui.disconnect.setOnClickListener {
             val screen = model.screen.value ?: return@setOnClickListener
             val count = screen.rows.count { it.state == State.READY }
@@ -149,19 +146,8 @@ class MainActivity : AppCompatActivity() {
             startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
             return
         }
-        showSearch(true)
+        panel.showDevices()
         model.search(prefix)
-    }
-
-    private fun showSearch(show: Boolean) {
-        model.showingSearch = show
-        backToHome.isEnabled = show
-        ui.home.isVisible = !show
-        ui.searchPage.isVisible = show
-        ui.pageTitle.text = if (show) "设备管理" else "方案推送"
-        ui.search.isVisible = !show
-        ui.setName.isVisible = show
-        ui.setName.text = "名称前缀 · $prefix"
     }
 
     @SuppressLint("SetTextI18n")
@@ -169,14 +155,12 @@ class MainActivity : AppCompatActivity() {
         val connected = screen.rows.filter { it.state == State.READY }
         val count = connected.size
         renderPush()
-        ui.count.text = "已连接设备：$count 台"
+        ui.count.text = "$count 台在线"
         ui.refresh.text = if (screen.scanning) "停止搜索" else "搜索设备"
         ui.progress.visibility = if (screen.scanning) View.VISIBLE else View.INVISIBLE
-        ui.summary.text = "名称前缀：$prefix    ${screen.message}"
+        ui.summary.text = screen.message.ifBlank { "搜索后自动连接名称以 $prefix 开头的子机" }
         ui.devices.removeAllViews()
-        val query = ui.filter.text.toString().trim()
         for (row in screen.rows) {
-            if (!row.name.contains(query, true) && !row.address.contains(query, true)) continue
             val item = ItemDeviceBinding.inflate(layoutInflater, ui.devices, false)
             item.name.text = row.name
             item.address.text = row.address
@@ -194,6 +178,8 @@ class MainActivity : AppCompatActivity() {
             }
             ui.devices.addView(item.root)
         }
+        ui.emptyDevices.isVisible = screen.rows.isEmpty()
+        ui.emptyDevices.text = if (screen.scanning) "正在搜索附近的子机…" else "暂无设备，点击「搜索设备」开始连接"
     }
 
     private fun readyDevices() = model.screen.value?.rows.orEmpty().filter { it.state == State.READY }
@@ -201,11 +187,12 @@ class MainActivity : AppCompatActivity() {
     @SuppressLint("SetTextI18n")
     private fun renderPush() {
         if (!::panel.isInitialized) return
-        val devices = readyDevices()
+        backToDevices.isEnabled = model.showingDetails
         val department = model.department
         val count = department?.let { model.departmentPlans(it).size } ?: 0
-        ui.search.text = if (devices.isEmpty()) "设备管理" else "设备管理  ·  ${devices.size} 台在线"
-        ui.search.isEnabled = !model.busy
+        ui.setName.isEnabled = !model.busy
+        ui.disconnect.isEnabled = !model.busy
+        ui.refresh.isEnabled = !model.busy
         ui.push.isEnabled = !model.busy && (if (department == null) panel.selected != null else count > 0)
         ui.push.text = when {
             model.busy -> "推送中…"
@@ -218,8 +205,8 @@ class MainActivity : AppCompatActivity() {
     private fun selectDevices(selection: MainViewModel.Selection) {
         val devices = readyDevices()
         if (devices.isEmpty()) {
-            message("请先连接子机，再返回选择推送设备")
-            return showSearch(true)
+            panel.showDevices()
+            return message("请先在右侧搜索并连接子机")
         }
         val checked = BooleanArray(devices.size)
         val plans = selection.plans

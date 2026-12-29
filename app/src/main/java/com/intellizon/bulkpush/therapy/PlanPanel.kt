@@ -4,6 +4,8 @@ import android.annotation.SuppressLint
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Typeface
+import android.os.SystemClock
+import android.view.ViewConfiguration
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
@@ -35,6 +37,8 @@ class PlanPanel(
     private val muted = Color.parseColor("#5B707B")
 
     private var items = emptyList<Plan>()
+    private var lastTapCode: String? = null
+    private var lastTapTime = 0L
     var selected: Plan? = null
         private set
     private val adapter = object : BaseAdapter() {
@@ -57,12 +61,21 @@ class PlanPanel(
     init {
         ui.plans.adapter = adapter
         ui.plans.emptyView = ui.empty
-        ui.plans.setOnItemClickListener { _, _, pos, _ -> choose(items[pos]) }
+        ui.plans.setOnItemClickListener { _, _, pos, _ ->
+            val plan = items[pos]
+            val now = SystemClock.uptimeMillis()
+            val doubleTap = lastTapCode == plan.code && now - lastTapTime <= ViewConfiguration.getDoubleTapTimeout()
+            lastTapCode = if (doubleTap) null else plan.code
+            lastTapTime = now
+            if (doubleTap) model.showingDetails = true
+            else if (plan != selected) model.showingDetails = false
+            choose(plan)
+        }
         ui.bandFilter.setOnClickListener {
             dropdown(it, "全部", listOf("低频", "中频"), model.band) { band ->
                 model.band = band
                 if (band == null) model.department = null
-                filter()
+                filter(clearQuery = band == null)
             }
         }
         ui.departmentFilter.setOnClickListener {
@@ -70,11 +83,11 @@ class PlanPanel(
             dropdown(it, "全部科室", departments, model.department) { dept ->
                 if (dept == null) {
                     model.department = null
-                    filter()
+                    filter(clearQuery = true)
                 } else {
                     showDepartmentDialog(context, dept, model.plans.value.orEmpty(), model.departmentPlans(dept)) { codes ->
                         model.saveDepartment(dept, codes)
-                        filter()
+                        filter(clearQuery = true)
                     }
                 }
             }
@@ -114,7 +127,12 @@ class PlanPanel(
         button.iconTint = button.textColors
     }
 
-    private fun filter() {
+    private fun filter(clearQuery: Boolean = false) {
+        if (clearQuery && ui.query.text.isNotEmpty()) {
+            ui.query.text.clear() // doAfterTextChanged 会按新条件刷新列表
+            return
+        }
+        lastTapCode = null
         val all = model.plans.value ?: return
         val query = ui.query.text.toString().trim()
         val group = model.department?.let(model::departmentPlans) ?: all
@@ -123,8 +141,18 @@ class PlanPanel(
         styleFilter(ui.departmentFilter, model.department ?: "全部科室", model.department != null)
         ui.total.text = "${items.size} 个方案"
         ui.empty.text = if (all.isEmpty()) "方案库加载失败" else "没有匹配的方案"
-        choose(items.find { it.code == model.chosenPlan } ?: items.firstOrNull())
+        val current = items.find { it.code == model.chosenPlan }
+        if (current == null) model.showingDetails = false
+        choose(current ?: items.firstOrNull())
         ui.plans.setSelection(0)
+    }
+
+    fun showDevices() {
+        lastTapCode = null
+        model.showingDetails = false
+        ui.detailPanel.isVisible = false
+        ui.devicePanel.isVisible = true
+        onChange()
     }
 
     private fun choose(plan: Plan?) {
@@ -132,9 +160,9 @@ class PlanPanel(
         if (model.chosenPlan != plan?.code) model.channel = 0
         model.chosenPlan = plan?.code
         adapter.notifyDataSetChanged()
-        ui.details.isVisible = plan != null
-        ui.noPlan.isVisible = plan == null
-        if (plan != null) {
+        ui.detailPanel.isVisible = model.showingDetails
+        ui.devicePanel.isVisible = !model.showingDetails
+        if (plan != null && model.showingDetails) {
             badge(ui.band, plan)
             ui.code.text = plan.code
             ui.planTitle.text = plan.title
