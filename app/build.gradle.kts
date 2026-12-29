@@ -44,6 +44,7 @@ android {
 }
 
 dependencies {
+    implementation("com.uber.rxcentralble:rx-central-ble:1.2.2")
     implementation("com.google.dagger:hilt-android:2.56.2")
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.navigation.fragment.ktx)
@@ -56,7 +57,7 @@ dependencies {
     implementation("com.google.code.gson:gson:2.10.1")
     // Retrofit 的 Gson 转换器
     implementation("com.squareup.retrofit2:converter-gson:2.9.0")
-    
+
 
     implementation ("com.squareup.retrofit2:adapter-rxjava2:2.9.0")
     implementation(libs.androidx.databinding.runtime)
@@ -87,4 +88,3 @@ dependencies {
 
 
 }
-

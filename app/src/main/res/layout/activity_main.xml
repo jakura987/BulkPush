@@ -1,27 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:padding="16dp"
-    android:fitsSystemWindows="true">
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@android:color/white">
 
-    <Button
-        android:id="@+id/blueToothConnection"
-        android:layout_width="wrap_content"
-        android:layout_height="48dp"
-        android:layout_marginTop="16dp"
-        android:minWidth="200dp"
-        android:paddingStart="24dp"
-        android:paddingEnd="24dp"
-        android:text="蓝牙连接"
-        android:textAllCaps="false"
-        android:maxLines="1"
-        android:ellipsize="end"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+    <ScrollView android:id="@+id/home" android:layout_width="match_parent"
+        android:layout_height="match_parent" android:fillViewport="true">
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:padding="10dp">
+            <ImageView android:id="@+id/logo" android:layout_width="0dp" android:layout_height="0dp"
+                android:src="@drawable/ic_logo_single" android:importantForAccessibility="no"
+                android:layout_marginTop="15dp" app:layout_constraintWidth_percent="0.1"
+                app:layout_constraintDimensionRatio="1:1"
+                app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"/>
+            <TextView android:id="@+id/titleLabel" style="@style/DeviceLabel"
+                android:text="设备连接选择" android:layout_marginTop="6dp"
+                app:layout_constraintTop_toBottomOf="@id/logo"/>
+            <LinearLayout android:id="@+id/info" android:layout_width="0dp" android:layout_height="wrap_content"
+                app:layout_constraintWidth_percent="0.33"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/titleLabel"
+                android:orientation="vertical" android:layout_marginTop="12dp">
+                <TextView style="@style/DeviceLabel" android:text="刺激器信息"/>
+                <TextView android:id="@+id/connected" style="@style/DeviceLabel"
+                    android:layout_marginTop="6dp" android:textColor="#333333" android:lineSpacingExtra="5dp"
+                    android:text="无已连接设备"/>
+            </LinearLayout>
+            <LinearLayout android:id="@+id/actions" android:orientation="vertical"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                app:layout_constraintWidth_percent="0.33"
+                app:layout_constraintStart_toEndOf="@id/info"
+                app:layout_constraintTop_toBottomOf="@id/titleLabel">
+                <Button android:id="@+id/setName" android:layout_marginTop="15dp" style="@style/HomeAction" android:text="设置蓝牙名称"/>
+                <Button android:id="@+id/search" android:layout_marginTop="16dp" style="@style/HomeAction" android:text="蓝牙搜索"/>
+                <Button android:id="@+id/disconnect" style="@style/HomeAction" android:text="连接断开"/>
+                <Button android:id="@+id/push" style="@style/HomeAction" android:text="批量推送"/>
+            </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <LinearLayout android:id="@+id/searchPage" android:orientation="vertical"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:layout_marginHorizontal="11dp" android:layout_marginTop="6dp"
+        android:visibility="gone" android:padding="7dp"
+        android:background="@drawable/search_background">
+        <TextView android:id="@+id/count" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textSize="19sp"
+            android:textColor="@android:color/white" android:textStyle="bold"/>
+        <Button android:id="@+id/refresh" style="@style/SearchAction" android:text="搜索设备"/>
+        <Button android:id="@+id/back" style="@style/SearchAction" android:text="返回"/>
+        <EditText android:id="@+id/filter" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:inputType="textNoSuggestions"
+            android:textSize="15sp" android:hint="输入关键词过滤设备" android:imeOptions="actionDone"/>
+        <TextView android:id="@+id/summary" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textSize="15sp" android:textColor="#17364C"/>
+        <ProgressBar android:id="@+id/progress" style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent" android:layout_height="4dp" android:indeterminate="true"/>
+        <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:id="@+id/devices" android:orientation="vertical"
+                android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        </ScrollView>
+    </LinearLayout>
+</FrameLayout>
