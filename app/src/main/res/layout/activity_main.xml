@@ -4,7 +4,7 @@
     <LinearLayout android:layout_width="match_parent" android:layout_height="@dimen/phone_header"
         android:gravity="center_vertical" android:paddingHorizontal="16dp" android:background="#FFFFFF">
         <ImageView android:layout_width="30dp" android:layout_height="30dp"
-            android:src="@drawable/ic_logo_single" android:importantForAccessibility="no"/>
+            android:src="@drawable/ic_bulk_push" android:importantForAccessibility="no"/>
         <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
             android:text="BulkPush" android:textSize="21sp" android:textStyle="bold"
             android:textColor="#142F3B" android:layout_marginStart="9dp"/>
