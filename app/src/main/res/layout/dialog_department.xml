@@ -2,6 +2,11 @@
     android:layout_width="match_parent" android:layout_height="wrap_content"
     android:orientation="vertical" android:paddingHorizontal="22dp" android:paddingTop="12dp">
 
+    <EditText android:id="@+id/presetName" android:layout_width="match_parent" android:layout_height="48dp"
+        android:hint="输入预设名称" android:inputType="text" android:singleLine="true" android:imeOptions="actionNext"
+        android:background="@drawable/field" android:paddingHorizontal="14dp" android:textSize="16sp"
+        android:layout_marginBottom="10dp" android:visibility="gone"/>
+
     <EditText android:id="@+id/query" android:layout_width="match_parent" android:layout_height="48dp"
         android:hint="搜索方案名称、编号或频段" android:inputType="textNoSuggestions"
         android:imeOptions="actionDone" android:background="@drawable/field"
@@ -26,6 +31,10 @@
             android:layout_gravity="center" android:text="没有匹配的方案" android:textSize="16sp" />
     </FrameLayout>
 
-    <TextView android:id="@+id/count" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:paddingVertical="8dp" android:textColor="#00786F" android:textStyle="bold" android:textSize="15sp" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+        <TextView android:id="@+id/count" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:paddingVertical="8dp" android:textColor="#00786F" android:textStyle="bold" android:textSize="15sp" />
+        <Button android:id="@+id/deletePreset" style="@style/Soft" android:text="删除预设" android:visibility="gone"
+            android:textColor="#AE3232" android:textSize="14sp" android:paddingHorizontal="10dp"/>
+    </LinearLayout>
 </LinearLayout>

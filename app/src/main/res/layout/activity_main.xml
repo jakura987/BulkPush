@@ -12,21 +12,22 @@
         <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/panel" android:padding="20dp" android:layout_weight="38">
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" >
                 <TextView  android:layout_width="0dp" android:layout_height="wrap_content" android:text="方案库" android:textSize="22sp" android:textColor="#142F3B" android:textStyle="bold" android:layout_weight="1"/>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="双击查看详情" android:textSize="14sp" android:textColor="#627982" android:layout_marginEnd="14dp"/>
-                <TextView android:id="@+id/total" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textSize="15sp" android:textColor="#627982" />
+                <TextView android:id="@+id/total" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textSize="15sp" android:textColor="#627982" android:layout_marginEnd="14dp"/>
+                <Button android:id="@+id/addPreset" style="@style/Soft" android:text="＋ 新增预设"
+                    android:enabled="false" android:paddingHorizontal="14dp"/>
             </LinearLayout>
             <Space android:layout_width="1dp" android:layout_height="14dp"/>
-            <EditText android:id="@+id/query" android:layout_width="match_parent" android:layout_height="48dp" android:drawableStart="@drawable/ic_search" android:drawablePadding="10dp" android:paddingHorizontal="14dp" android:background="@drawable/field" android:hint="搜索方案名称或编号" android:inputType="textNoSuggestions" android:imeOptions="actionDone" android:textSize="16sp" android:textColorHint="#71858D"/>
+            <EditText android:id="@+id/query" android:layout_width="match_parent" android:layout_height="48dp" android:drawableStart="@drawable/ic_search" android:drawablePadding="10dp" android:paddingHorizontal="14dp" android:background="@drawable/field" android:hint="搜索方案名称或编号，双击查看详情" android:inputType="textNoSuggestions" android:imeOptions="actionDone" android:textSize="16sp" android:textColorHint="#71858D"/>
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:padding="4dp" android:background="@drawable/field" android:layout_marginVertical="14dp">
                 <com.google.android.material.button.MaterialButton android:id="@+id/bandFilter" style="@style/Tab" android:text="全部" />
-                <com.google.android.material.button.MaterialButton android:id="@+id/departmentFilter" style="@style/Tab" android:text="全部科室" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/departmentFilter" style="@style/Tab" android:text="全部科室" android:maxLines="1" android:ellipsize="end" />
             </LinearLayout>
             <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
                 <ListView android:id="@+id/plans" android:layout_width="match_parent" android:layout_height="match_parent" android:divider="@android:color/transparent" android:dividerHeight="4dp" android:listSelector="@android:color/transparent" android:scrollbars="vertical"/>
                 <TextView android:id="@+id/empty" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="正在加载方案…" android:textSize="17sp" android:textColor="#58707A" android:layout_gravity="center" android:layout_marginTop="16dp"/>
             </FrameLayout>
-            <Button android:id="@+id/push" style="@style/Primary" android:text="推送并保存"
+            <Button android:id="@+id/push" style="@style/Primary" android:maxLines="1" android:ellipsize="end" android:text="推送并保存"
                 android:layout_width="match_parent" android:layout_height="56dp"
                 android:layout_marginTop="12dp" android:textSize="18sp"/>
         </LinearLayout>

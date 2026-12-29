@@ -34,7 +34,22 @@ class Plan(val code: String, val detail: TherapyDetail, val departments: List<St
 class TherapyLibrary @Inject constructor(@ApplicationContext context: Context) {
     private val groups = context.getSharedPreferences("department_plans", Context.MODE_PRIVATE)
 
-    fun departmentPlans(name: String) = plans.wholeDepartment(name, groups.getStringSet(name, null))
+    private val custom = context.getSharedPreferences("custom_presets", Context.MODE_PRIVATE)
+    val customNames get() = custom.all.keys.sorted()
+
+    fun departmentPlans(name: String): List<Plan> {
+        val source = if (custom.contains(name)) custom else groups
+        return plans.wholeDepartment(name, source.getStringSet(name, null))
+    }
+
+    fun saveCustom(previous: String?, name: String, codes: Set<String>) {
+        require(codes.isNotEmpty() && plans.count { it.code in codes } == codes.size)
+        val edit = custom.edit()
+        if (previous != null && previous != name) edit.remove(previous)
+        edit.putStringSet(name, codes.toSet()).apply()
+    }
+
+    fun deleteCustom(name: String) = custom.edit().remove(name).apply()
 
     fun saveDepartment(name: String, codes: Set<String>) {
         require(codes.isNotEmpty() && plans.count { it.code in codes } == codes.size)

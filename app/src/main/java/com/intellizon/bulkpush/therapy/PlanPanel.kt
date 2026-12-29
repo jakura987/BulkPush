@@ -78,22 +78,38 @@ class PlanPanel(
                 filter(clearQuery = band == null)
             }
         }
+        ui.addPreset.setOnClickListener { editGroup(null) }
         ui.departmentFilter.setOnClickListener {
             val departments = model.plans.value.orEmpty().flatMap { plan -> plan.departments }.distinct()
-            dropdown(it, "全部科室", departments, model.department) { dept ->
+            dropdown(it, "全部科室", departments, model.department, model.customNames) { dept ->
                 if (dept == null) {
                     model.department = null
                     filter(clearQuery = true)
-                } else {
-                    showDepartmentDialog(context, dept, model.plans.value.orEmpty(), model.departmentPlans(dept)) { codes ->
-                        model.saveDepartment(dept, codes)
-                        filter(clearQuery = true)
-                    }
-                }
+                } else editGroup(dept)
             }
         }
         ui.query.doAfterTextChanged { filter() }
-        model.plans.observe(owner) { filter() }
+        model.plans.observe(owner) {
+            ui.addPreset.isEnabled = it.isNotEmpty()
+            filter()
+        }
+    }
+
+    private fun editGroup(previous: String?) {
+        val plans = model.plans.value.orEmpty()
+        if (plans.isEmpty()) return
+        val custom = model.customNames
+        showDepartmentDialog(
+            context, previous, plans, previous?.let(model::departmentPlans).orEmpty(), custom,
+            delete = { name ->
+                model.deleteCustom(name)
+                filter()
+            },
+            save = { name, codes ->
+                model.saveGroup(previous, name, codes)
+                filter(clearQuery = true)
+            }
+        )
     }
 
     private fun badge(view: TextView, plan: Plan) {
@@ -102,11 +118,12 @@ class PlanPanel(
         view.setBackgroundResource(if (plan.low) R.drawable.accent_tag else R.drawable.mid_tag)
     }
 
-    private fun dropdown(anchor: View, reset: String, options: List<String>, current: String?, select: (String?) -> Unit) {
+    private fun dropdown(anchor: View, reset: String, options: List<String>, current: String?, custom: List<String> = emptyList(), select: (String?) -> Unit) {
         ui.query.clearFocus()
         PopupMenu(context, anchor).apply {
-            (listOf(null) + options).forEachIndexed { index, value ->
-                menu.add(0, index, index, value ?: reset).apply {
+            androidx.core.view.MenuCompat.setGroupDividerEnabled(menu, true)
+            (listOf(null) + options + custom).forEachIndexed { index, value ->
+                menu.add(if (index > options.size) 1 else 0, index, index, value ?: reset).apply {
                     isCheckable = true
                     isChecked = value == current
                     setOnMenuItemClickListener {

@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.WindowManager
 import android.widget.ArrayAdapter
 import androidx.appcompat.app.AlertDialog
+import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import com.intellizon.bulkpush.databinding.DialogDepartmentBinding
 
@@ -28,25 +29,70 @@ internal class DepartmentSelection(private val plans: List<Plan>, initial: List<
     }
 }
 
+internal fun presetNameError(name: String, previous: String?, reserved: Collection<String>): String? = when {
+    name.isBlank() -> "请输入预设名称"
+    name == "全部科室" || name == "全部" -> "请换一个预设名称"
+    reserved.any { it != previous && it.equals(name, ignoreCase = true) } -> "该名称已被使用"
+    else -> null
+}
+
 @SuppressLint("SetTextI18n")
 internal fun showDepartmentDialog(
     context: Context,
-    department: String,
+    previous: String?,
     plans: List<Plan>,
     initial: List<Plan>,
-    save: (Set<String>) -> Unit
+    customNames: List<String>,
+    delete: (String) -> Unit,
+    save: (String, Set<String>) -> Unit
 ) {
+    val custom = previous == null || previous in customNames
     val selection = DepartmentSelection(plans, initial)
     val ui = DialogDepartmentBinding.inflate(LayoutInflater.from(context))
+    ui.presetName.isVisible = custom
+    ui.deletePreset.isVisible = custom && previous != null
+    if (custom) {
+        ui.presetName.setText(previous.orEmpty())
+        ui.reset.text = "清空已选"
+    }
     val dialog = AlertDialog.Builder(context)
-        .setTitle("$department · 选择方案")
+        .setTitle(when {
+            previous == null -> "新增预设方案"
+            custom -> "编辑预设方案"
+            else -> "$previous · 选择方案"
+        })
         .setView(ui.root)
         .setNeutralButton("取消", null)
-        .setPositiveButton("确认") { _, _ -> save(selection.codes) }
+        .setPositiveButton("确认", null)
         .create()
     dialog.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN or
         WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
     dialog.show()
+    dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+        val name = if (custom) ui.presetName.text.toString().trim() else requireNotNull(previous)
+        if (custom) {
+            val error = presetNameError(name, previous, plans.flatMap { it.departments } + customNames)
+            if (error != null) {
+                ui.presetName.requestFocus()
+                ui.presetName.error = error
+                return@setOnClickListener
+            }
+        }
+        save(name, selection.codes)
+        dialog.dismiss()
+    }
+    if (custom && previous != null) {
+        ui.deletePreset.setOnClickListener {
+            AlertDialog.Builder(context)
+                .setTitle("删除预设「$previous」？")
+                .setMessage("只删除这个分组，方案库和其他分组保持不变。")
+                .setNegativeButton("取消", null)
+                .setPositiveButton("删除") { _, _ ->
+                    delete(previous)
+                    dialog.dismiss()
+                }.show()
+        }
+    }
     val list = ui.options
     list.emptyView = ui.empty
     var rows = emptyList<Plan>()
@@ -79,9 +125,9 @@ internal fun showDepartmentDialog(
         refresh()
     }
     ui.reset.setOnClickListener {
-        selection.reset(department)
+        if (custom) selection.codes.clear() else selection.reset(requireNotNull(previous))
         ui.query.text.clear()
-        ui.selectedOnly.isChecked = true
+        ui.selectedOnly.isChecked = !custom
         refresh()
     }
     refresh()

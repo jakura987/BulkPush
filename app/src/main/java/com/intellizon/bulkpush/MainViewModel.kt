@@ -47,8 +47,16 @@ class MainViewModel @Inject constructor(private val bluetooth: BluetoothManager,
 
     fun departmentPlans(name: String) = library.departmentPlans(name)
 
-    fun saveDepartment(name: String, codes: Set<String>) {
-        library.saveDepartment(name, codes)
+    val customNames get() = library.customNames
+
+    fun deleteCustom(name: String) {
+        library.deleteCustom(name)
+        if (department == name) department = null
+    }
+
+    fun saveGroup(previous: String?, name: String, codes: Set<String>) {
+        if (previous == null || previous in customNames) library.saveCustom(previous, name, codes)
+        else library.saveDepartment(name, codes)
         department = name
         band = null
     }

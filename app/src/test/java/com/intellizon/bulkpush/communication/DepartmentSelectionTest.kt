@@ -1,6 +1,7 @@
 package com.intellizon.bulkpush.communication
 
 import com.intellizon.bulkpush.therapy.DepartmentSelection
+import com.intellizon.bulkpush.therapy.presetNameError
 import com.intellizon.bulkpush.therapy.readPlans
 import com.intellizon.bulkpush.therapy.wholeDepartment
 import org.junit.Assert.*
@@ -11,6 +12,25 @@ class DepartmentSelectionTest {
     private val plans = readPlans { File("src/main/assets", it).bufferedReader() }
     private val defaults = plans.wholeDepartment("康复科")
     private val draft = DepartmentSelection(plans, defaults)
+
+    @Test fun customNamesCannotReplaceDepartmentsOrOtherGroups() {
+        val reserved = plans.flatMap { it.departments } + listOf("Demo", "老年医学科")
+        for (name in listOf(" ", "全部科室", "全部", "骨科", "demo", "老年医学科")) {
+            assertNotNull(presetNameError(name, null, reserved))
+        }
+        assertNull(presetNameError("Demo", "Demo", reserved))
+        assertNull(presetNameError("示例", null, reserved))
+        assertNotNull(presetNameError("骨科", "Demo", reserved))
+    }
+
+    @Test fun customSelectionStartsEmptyAndKeepsBothBands() {
+        val custom = DepartmentSelection(plans, emptyList())
+        assertTrue(custom.codes.isEmpty())
+        custom.setChecked(custom.visible("M001", false), true)
+        custom.setChecked(custom.visible("L003", false), true)
+        assertEquals(listOf("L003", "M001"), plans.wholeDepartment("示例", custom.codes).map { it.code })
+        assertEquals(defaults, plans.wholeDepartment("康复科"))
+    }
 
     @Test fun opensWithCurrentSelectionFirstAndAllPlansAvailable() {
         assertEquals(118, draft.visible("", false).size)
