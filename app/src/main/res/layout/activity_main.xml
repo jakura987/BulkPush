@@ -6,7 +6,7 @@
         <ImageView android:layout_width="30dp" android:layout_height="30dp"
             android:src="@drawable/ic_bulk_push" android:importantForAccessibility="no"/>
         <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
-            android:text="BulkPush" android:textSize="21sp" android:textStyle="bold"
+            android:text="@string/app_name" android:textSize="21sp" android:textStyle="bold"
             android:textColor="#142F3B" android:layout_marginStart="9dp"/>
         <TextView android:id="@+id/count" android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:textColor="#00786F" android:textStyle="bold" android:textSize="15sp"/>
