@@ -50,6 +50,7 @@ class MainViewModel @Inject constructor(private val bluetooth: BluetoothManager,
     fun saveDepartment(name: String, codes: Set<String>) {
         library.saveDepartment(name, codes)
         department = name
+        band = null
     }
 
     data class Selection(val department: String?, val plans: List<Plan>) {
