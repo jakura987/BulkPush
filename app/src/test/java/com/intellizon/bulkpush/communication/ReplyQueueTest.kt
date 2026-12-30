@@ -28,4 +28,14 @@ class ReplyQueueTest {
         assertNull(queue.dequeueSdu(0x20, 0x13, 1))
         assertEquals(0x93.toByte(), queue.dequeueSdu(0x22, 0x13, 1)?.pdu?.commandType)
     }
+
+    @Test fun sameCommandOnDifferentDevicesKeepsIndependentReplies() {
+        val second = SDUReceiveQueue(0) {}
+        val reply = SDU.create(0x22, 0x13, byteArrayOf(9))
+        second.enqueueSduList(listOf(reply))
+        queue.clearDataByCmd(ack.composeCmd)
+        queue.enqueueSduList(listOf(ack))
+        assertArrayEquals(ack.toBytes(), queue.dequeueSdu(0x22, 0x13, 1)?.toBytes())
+        assertArrayEquals(reply.toBytes(), second.dequeueSdu(0x22, 0x13, 1)?.toBytes())
+    }
 }

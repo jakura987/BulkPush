@@ -30,7 +30,7 @@ class BatchPushTest {
             response(address)
         }) { status = it }.also { it.start() }
 
-    @Test fun singlePlanWaitsForEachSelectedDeviceAndSkipsUnselectedPeers() {
+    @Test fun singlePlanStartsSelectedDevicesTogetherAndSkipsUnselectedPeers() {
         val plan = group.last()
         val first = SingleSubject.create<PostTherapyResult>()
         BatchPush(plan.detail.name, listOf(plan), listOf(devices[0], devices[2]), clock, { address, sent ->
@@ -39,12 +39,14 @@ class BatchPushTest {
             if (address == "A") first else Single.just(ok)
         }) { status = it }.start()
         clock.triggerActions()
-        assertEquals(listOf("A"), calls)
+        assertEquals(listOf("A", "C"), calls)
+        assertTrue(status.busy)
+        assertEquals(1, status.confirmed)
         first.onSuccess(ok)
         clock.triggerActions()
         assertEquals(listOf("A", "C"), calls)
         assertFalse(status.busy)
-        assertTrue(status.message.contains("2 / 2"))
+        assertTrue(status.summary.contains("2 / 2"))
     }
 
     @Test fun singlePlanContinuesOnNextSelectedDeviceAfterDisconnect() {
@@ -58,32 +60,35 @@ class BatchPushTest {
         clock.triggerActions()
         assertEquals(listOf("A", "B"), calls)
         assertFalse(status.busy)
-        assertTrue(status.message.contains("1 / 2"))
+        assertTrue(status.summary.contains("1 / 2"))
     }
 
-    @Test fun wholeDepartmentIsSerialAndOnlySelectedAddressesReceiveIt() {
+    @Test fun slowDeviceDoesNotBlockAnotherAndEachKeepsPlanOrder() {
         val first = SingleSubject.create<PostTherapyResult>()
         runBatch { if (calls.size == 1) first else Single.just(ok) }
         clock.advanceTimeBy(1, TimeUnit.MINUTES)
-        assertEquals(listOf("A-L001"), calls)
+        assertEquals(listOf("A-L001"), calls.filter { it.startsWith("A-") })
+        assertEquals(group.map { "C-${it.code}" }, calls.filter { it.startsWith("C-") })
+        assertEquals(30, status.confirmed)
         first.onSuccess(ok)
         clock.advanceTimeBy(1999, TimeUnit.MILLISECONDS)
-        assertEquals(1, calls.size)
+        assertEquals(31, calls.size)
+        clock.advanceTimeBy(1, TimeUnit.MILLISECONDS)
+        assertEquals("A-L002", calls.last())
         clock.advanceTimeBy(3, TimeUnit.MINUTES)
-        assertEquals(30, group.size)
-        assertEquals(8, group.count { !it.low })
-        assertEquals(listOf("A", "C").flatMap { address -> group.map { "$address-${it.code}" } }, calls)
+        assertEquals(group.map { "A-${it.code}" }, calls.filter { it.startsWith("A-") })
+        assertEquals(60, calls.size)
         assertFalse(status.busy)
-        assertTrue(status.message.contains("60 / 60"))
+        assertTrue(status.summary.contains("60 / 60"))
     }
 
     @Test fun timeoutStopsOnlyFailedDevice() {
-        runBatch { if (calls.size == 2) Single.error(TimeoutException()) else Single.just(ok) }
+        runBatch { if (calls.last() == "A-L002") Single.error(TimeoutException()) else Single.just(ok) }
         clock.advanceTimeBy(3, TimeUnit.MINUTES)
         assertEquals(2, calls.count { it.startsWith("A-") })
         assertEquals(30, calls.count { it.startsWith("C-") })
-        assertTrue(status.message.contains("L002 等待应答超时"))
-        assertTrue(status.message.contains("31 / 60"))
+        assertTrue(status.rows.contains("L002 等待应答超时"))
+        assertTrue(status.summary.contains("31 / 60"))
     }
 
     @Test fun disconnectedDeviceIsNotRetriedOrReplaced() {
@@ -91,9 +96,9 @@ class BatchPushTest {
         batch.disconnected("C")
         batch.disconnected("A")
         clock.advanceTimeBy(3, TimeUnit.MINUTES)
-        assertEquals(listOf("A-L001"), calls)
+        assertEquals(listOf("A-L001", "C-L001"), calls)
         assertFalse(status.busy)
-        assertTrue(status.message.contains("0 / 60"))
+        assertTrue(status.summary.contains("0 / 60"))
     }
 
     @Test fun stopCancelsPendingSends() {
@@ -101,8 +106,60 @@ class BatchPushTest {
         clock.triggerActions()
         batch.stop("已手动停止")
         clock.advanceTimeBy(3, TimeUnit.MINUTES)
-        assertEquals(listOf("A-L001"), calls)
+        assertEquals(listOf("A-L001", "C-L001"), calls)
         assertFalse(status.busy)
-        assertTrue(status.message.contains("1 / 60"))
+        assertTrue(status.summary.contains("2 / 60"))
+    }
+
+    @Test fun onlyFourDevicesStartAndQueuedDisconnectNeverSends() {
+        val peers = ('A'..'G').map { Row(it.toString(), "cc", State.READY) }
+        val replies = peers.associate { it.address to SingleSubject.create<PostTherapyResult>() }
+        val batch = BatchPush("测试", group.take(1), peers, clock, { address, _ ->
+            calls.add(address)
+            replies.getValue(address)
+        }) { status = it }
+        batch.start()
+        assertEquals(listOf("A", "B", "C", "D"), calls)
+        assertTrue(status.rows.contains("排队中"))
+        batch.disconnected("E")
+        assertEquals(4, calls.size)
+        replies.getValue("B").onSuccess(ok)
+        clock.triggerActions()
+        assertEquals("F", calls.last())
+        batch.disconnected("C")
+        assertFalse(replies.getValue("C").hasObservers())
+        assertEquals(listOf("A", "B", "C", "D", "F", "G"), calls)
+        replies.values.forEach { it.onSuccess(ok) }
+        clock.triggerActions()
+        assertFalse(status.busy)
+        assertEquals(5, status.confirmed)
+        assertEquals(7, status.total)
+    }
+
+    @Test fun stopCancelsInFlightAndQueuedDevices() {
+        val peers = ('A'..'F').map { Row(it.toString(), "cc", State.READY) }
+        val pending = SingleSubject.create<PostTherapyResult>()
+        val batch = BatchPush("测试", group, peers, clock, { address, _ ->
+            calls.add(address)
+            pending
+        }) { status = it }
+        batch.start()
+        batch.stop("已手动停止")
+        assertFalse(pending.hasObservers())
+        pending.onSuccess(ok)
+        clock.advanceTimeBy(2, TimeUnit.MINUTES)
+        assertEquals(listOf("A", "B", "C", "D"), calls)
+        assertEquals(0, status.confirmed)
+        assertFalse(status.busy)
+    }
+
+    @Test fun disconnectWhileWaitingCancelsOnlyThatTimer() {
+        val batch = runBatch { Single.just(ok) }
+        clock.triggerActions()
+        batch.disconnected("A")
+        clock.advanceTimeBy(2, TimeUnit.MINUTES)
+        assertEquals(1, calls.count { it.startsWith("A-") })
+        assertEquals(31, status.confirmed)
+        assertFalse(status.busy)
     }
 }

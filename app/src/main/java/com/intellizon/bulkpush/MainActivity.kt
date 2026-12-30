@@ -28,6 +28,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import com.intellizon.bulkpush.bluetooth.ConnectionQueue.State
 import com.intellizon.bulkpush.databinding.PushHeaderBinding
+import com.intellizon.bulkpush.databinding.DialogBatchBinding
 import com.intellizon.bulkpush.therapy.BatchStatus
 import com.intellizon.bulkpush.databinding.ActivityMainBinding
 import com.intellizon.bulkpush.databinding.ItemDeviceBinding
@@ -255,22 +256,29 @@ class MainActivity : AppCompatActivity() {
         refresh()
     }
 
+    private var batchContent: DialogBatchBinding? = null
     private var batchDialog: AlertDialog? = null
 
     private fun renderBatch(status: BatchStatus?) {
         if (status == null) {
             batchDialog?.dismiss()
             batchDialog = null
+            batchContent = null
             return
         }
+        val content = batchContent ?: DialogBatchBinding.inflate(layoutInflater).also { batchContent = it }
+        content.summary.text = status.summary
+        content.progress.max = status.total
+        content.progress.progress = status.confirmed
+        content.rows.text = status.rows
         val dialog = batchDialog ?: AlertDialog.Builder(this)
             .setTitle(status.title)
-            .setMessage(status.message)
+            .setView(content.root)
             .setCancelable(false)
             .setPositiveButton("完成", null)
             .show().also { batchDialog = it }
         dialog.setTitle(status.title)
-        dialog.setMessage(status.message)
+
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).apply {
             text = if (status.busy) "停止推送" else "完成"
             setOnClickListener {
