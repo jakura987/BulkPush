@@ -164,13 +164,13 @@ class ProtocolTest {
     @Test fun delayedFinalReplyForL029WaitsWithoutRewriting() {
         val plan = library().single { it.code == "L029" }
         link.reply = { frame ->
-            if (link.frames.size == 6 && link.waits.last() == 200)
-                Single.error(CommunicateError.Timeout(0x22, 0x13, 200))
+            if (link.frames.size == 6 && link.waits.last() == 500)
+                Single.error(CommunicateError.Timeout(0x22, 0x13, 500))
             else Single.just(frame)
         }
         protocol.saveTherapy(TherapyDetailDto(plan.detail)).test().assertValue { it.success }
         assertEquals(listOf(16, 17, 18, 19, 18, 19), link.types)
-        assertEquals(listOf(200, 200, 200, 200, 200, 200, 1000), link.waits)
+        assertEquals(listOf(500, 500, 500, 500, 500, 500, 700), link.waits)
     }
 
     @Test fun noFinalReplyForL029RemainsUnconfirmed() {
@@ -189,13 +189,13 @@ class ProtocolTest {
     @Test fun earlierTimeoutStopsBeforeNextChannel() {
         val plan = library().single { it.code == "L029" }
         link.reply = { frame ->
-            if (link.frames.size == 4) Single.error(CommunicateError.Timeout(0x22, 0x13, 200))
+            if (link.frames.size == 4) Single.error(CommunicateError.Timeout(0x22, 0x13, 500))
             else Single.just(frame)
         }
         protocol.saveTherapy(TherapyDetailDto(plan.detail)).test().assertNoValues().assertError {
-            it is FrameTimeout && it.stage == "通道A部位描述" && it.waitedMs == 200
+            it is FrameTimeout && it.stage == "通道A部位描述" && it.waitedMs == 500
         }
-        assertEquals(listOf(200, 200, 200, 200), link.waits)
+        assertEquals(listOf(500, 500, 500, 500), link.waits)
     }
 
     @Test fun cancellationStopsRemainingFrames() {
@@ -234,8 +234,8 @@ class ProtocolTest {
             Irrelevant.INSTANCE
         }
         override fun waitResult(cmd: Byte, cmdType: Byte, timeoutMs: Int): Single<SDU> = Single.defer {
-            if (timeoutMs != 200) {
-                assertEquals(1000, timeoutMs)
+            if (timeoutMs != 500) {
+                assertEquals(700, timeoutMs)
                 assertEquals(0x22, cmd.toInt())
                 assertEquals(0x13, cmdType.toInt())
             }

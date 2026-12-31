@@ -93,7 +93,7 @@ internal interface AppBTModule {
         @Provides
         @ScanTimeOut
         fun provideScanTimeoutMs(): Long {
-            return 8_000
+            return 15_000
         }
 
         @ScanRestTime

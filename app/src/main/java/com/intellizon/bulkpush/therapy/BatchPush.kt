@@ -32,7 +32,7 @@ internal class BatchPush(
     private val publish: (BatchStatus) -> Unit
 ) {
     private companion object {
-        const val MAX_PARALLEL = 4
+        const val MAX_PARALLEL = 8
     }
 
     private enum class Phase { QUEUED, SENDING, WAITING, DONE }

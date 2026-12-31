@@ -78,7 +78,7 @@
     "name": "中频-尿潴留",
     "channels": [
       {
-        "waveform": 1,
+        "waveform": 0,
         "frequency_type": 1,
         "frequency_min": 40,
         "frequency_max": 4000,

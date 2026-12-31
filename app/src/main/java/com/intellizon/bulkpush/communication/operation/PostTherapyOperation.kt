@@ -30,8 +30,9 @@ open class PostTherapyOperation :
     private val coder = TherapyCoderV1()
 
     private companion object {
-        const val TIMEOUT_MS = 200
-        const val SAVE_GRACE_MS = 1000
+        const val WRITE_TIMEOUT_MS = 200
+        const val ACK_TIMEOUT_MS = 500
+        const val SAVE_GRACE_MS = 1200 - ACK_TIMEOUT_MS
         const val PAGE_BYTES = 29
     }
 
@@ -67,15 +68,15 @@ open class PostTherapyOperation :
                 .concatMapSingle { (stage, frame) ->
                     val type = frame.pdu.commandType
                     val lastSave = cmd == THERAPY.CMD_SAVE && frame === frames.last().second
-                    transfer.communicator.write(frame, TIMEOUT_MS).flatMap {
+                    transfer.communicator.write(frame, WRITE_TIMEOUT_MS).flatMap {
                         // 仅延长最后一帧的应答等待，绝不重新写入或跳过确认。
-                        val ack = transfer.communicator.waitResult(cmd, type, TIMEOUT_MS)
+                        val ack = transfer.communicator.waitResult(cmd, type, ACK_TIMEOUT_MS)
                         ack.onErrorResumeNext { error ->
                             if (lastSave && error is CommunicateError.Timeout) {
                                 transfer.communicator.waitResult(cmd, type, SAVE_GRACE_MS)
                             } else Single.error(error)
                         }.onErrorResumeNext { error ->
-                            val waited = TIMEOUT_MS + if (lastSave) SAVE_GRACE_MS else 0
+                            val waited = ACK_TIMEOUT_MS + if (lastSave) SAVE_GRACE_MS else 0
                             Single.error(if (error is CommunicateError.Timeout) FrameTimeout(stage, waited, error) else error)
                         }
                     }
@@ -108,7 +109,7 @@ open class PostTherapyOperation :
         val payload = ByteUtil.convertIntToBytesBigEndian(user.toInt() and 0xff)
         val command = ICHospitalProtocol.THRILL.CMD
         val type = ICHospitalProtocol.THRILL.TYPE_SET_USER
-        return transfer.communicator.write(SDU.create(command, type, payload), TIMEOUT_MS)
+        return transfer.communicator.write(SDU.create(command, type, payload), WRITE_TIMEOUT_MS)
             .flatMap { transfer.communicator.waitResult(command, type, 1000) }
             .map { response ->
                 response.requireSuccess()

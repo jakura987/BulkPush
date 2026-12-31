@@ -111,33 +111,33 @@ class BatchPushTest {
         assertTrue(status.summary.contains("2 / 60"))
     }
 
-    @Test fun onlyFourDevicesStartAndQueuedDisconnectNeverSends() {
-        val peers = ('A'..'G').map { Row(it.toString(), "cc", State.READY) }
+    @Test fun onlyEightDevicesStartAndQueuedDisconnectNeverSends() {
+        val peers = ('A'..'K').map { Row(it.toString(), "cc", State.READY) }
         val replies = peers.associate { it.address to SingleSubject.create<PostTherapyResult>() }
         val batch = BatchPush("测试", group.take(1), peers, clock, { address, _ ->
             calls.add(address)
             replies.getValue(address)
         }) { status = it }
         batch.start()
-        assertEquals(listOf("A", "B", "C", "D"), calls)
+        assertEquals(peers.take(8).map { it.address }, calls)
         assertTrue(status.rows.contains("排队中"))
-        batch.disconnected("E")
-        assertEquals(4, calls.size)
+        batch.disconnected("I")
+        assertEquals(8, calls.size)
         replies.getValue("B").onSuccess(ok)
         clock.triggerActions()
-        assertEquals("F", calls.last())
+        assertEquals("J", calls.last())
         batch.disconnected("C")
         assertFalse(replies.getValue("C").hasObservers())
-        assertEquals(listOf("A", "B", "C", "D", "F", "G"), calls)
+        assertEquals(peers.filterNot { it.address == "I" }.map { it.address }, calls)
         replies.values.forEach { it.onSuccess(ok) }
         clock.triggerActions()
         assertFalse(status.busy)
-        assertEquals(5, status.confirmed)
-        assertEquals(7, status.total)
+        assertEquals(9, status.confirmed)
+        assertEquals(11, status.total)
     }
 
     @Test fun stopCancelsInFlightAndQueuedDevices() {
-        val peers = ('A'..'F').map { Row(it.toString(), "cc", State.READY) }
+        val peers = ('A'..'J').map { Row(it.toString(), "cc", State.READY) }
         val pending = SingleSubject.create<PostTherapyResult>()
         val batch = BatchPush("测试", group, peers, clock, { address, _ ->
             calls.add(address)
@@ -148,7 +148,7 @@ class BatchPushTest {
         assertFalse(pending.hasObservers())
         pending.onSuccess(ok)
         clock.advanceTimeBy(2, TimeUnit.MINUTES)
-        assertEquals(listOf("A", "B", "C", "D"), calls)
+        assertEquals(peers.take(8).map { it.address }, calls)
         assertEquals(0, status.confirmed)
         assertFalse(status.busy)
     }
